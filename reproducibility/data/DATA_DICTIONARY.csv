@@ -32,5 +32,7 @@ supplementary_tables/Table_S14_Publications_Reviewed.csv,CSV,Publications review
 supplementary_tables/Table_S15_Citation_Tracing_Sources.csv,CSV,Sources found through one round of citation tracing,No,No,Builds Table S15
 supplementary_tables/Table_S16_Unresolved_References.csv,CSV,Identifier searches for references without recoverable titles,No,No,Builds Table S16
 supplementary_tables/Table_S17_Repeated_Candidates.csv,CSV,Registry of the 171 candidates identified repeatedly,Yes,No,Builds Table S17
+supplementary_tables/Table_S18_Source_Statements_for_Table_3.csv,CSV,Source quotations and reported agronomic or breeding context for the 28 accessions in Table 3,Yes,No,Builds Table S18
+supplementary_tables/Table_S19_Screen_Clusters.csv,CSV,Screen clusters and permutation results allowing for shared germplasm across screens,No,No,Builds Table S19
 source_metadata/INPUT_CHECKSUMS.txt,Text,SHA-256 values and public locations for 100 acquired source files,No,No,Checks the files used to derive the study tables
 source_metadata/source_snapshot_manifest.json,JSON,Citations public locations access dates and checksums for 178 source files,No,No,Documents the acquired source files represented in Table S4

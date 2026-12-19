@@ -40,7 +40,7 @@ Number of permutations,10000,10000,permutations,Table S10,Number of permutations
 Random seed,20260714,20260714,seed,Table S10,Random-number seed specified for the primary analysis
 Two-sided empirical probability for repeated identification,0.0001999800019998,0.0002,probability,Table S10,Two-sided empirical probability with the plus-one correction
 Within-study Pareto comparisons,38,38,experiments or assays,Table S8,Number of Pareto analyses
-Accessions or lines on the Pareto fronts,1350,1350,observations,Table S8,Number of observations on Pareto fronts across all analyses
+Observations on Pareto fronts,1350,1350,observations,Table S8,Number of observations on Pareto fronts across all analyses
 Pareto comparisons used in candidate interpretation,26,26,experiments or assays,Table S8,Pareto analyses used for candidate interpretation
 Accessions or lines on Pareto fronts used to interpret candidates,439,439,observations,Table S8,Accessions or lines on Pareto fronts used to interpret candidates
 Pareto comparisons reported descriptively,12,12,experiments or assays,Table S8,Pareto analyses used for descriptive summaries
@@ -54,3 +54,58 @@ Observations included in quantitative summaries,47637,47637,observations,Table S
 Descriptive observations and model statistics,487,487,observations,Table S7,"Sum of control measurements, other descriptive observations, severity ranges, contrast P values, and model statistics"
 Categorical disease-response observations,44100,44100,observations,Table S7,Count of categorical disease-response observations in the included studies
 Numerical disease-response observations,39106,39106,observations,Table S7,Count of numerical disease-response observations in the included studies
+Independent screens after excluding the two outcome-selected screens,32,32,independent screens,Table S10,Screens retained after the exclusion rule
+Accessions or lines assessed in at least two screens after excluding the two outcome-selected screens,1153,1153,accessions or lines,Table S10,Assessed in at least two retained screens
+Candidates after excluding the two outcome-selected screens,612,612,accessions or lines,Table S10,Candidates among those assessed in at least two retained screens
+Candidates identified repeatedly after excluding the two outcome-selected screens,171,171,accessions or lines,Table S10,Candidates identified in at least two retained screens
+Observed proportion identified repeatedly after excluding the two outcome-selected screens,0.27941176470588236,27.9%,proportion,Table S10,Repeated divided by candidates
+Permutation median after excluding the two outcome-selected screens,0.2147239263803681,21.5%,proportion,Table S10,Median of the permutation distribution
+Lower limit of the central 95% permutation interval after excluding the two outcome-selected screens,0.19152192792010422,19.2%,proportion,Table S10,2.5th percentile of the permutation distribution
+Upper limit of the central 95% permutation interval after excluding the two outcome-selected screens,0.23809523809523805,23.8%,proportion,Table S10,97.5th percentile of the permutation distribution
+Two-sided empirical probability after excluding the two outcome-selected screens,0.00019998000199980003,0.0002,probability,Table S10,Two-sided empirical probability with the plus-one correction
+Independent screens after excluding five screens (broader rule),29,29,independent screens,Table S10,Screens retained after the exclusion rule
+Accessions or lines assessed in at least two screens after excluding five screens (broader rule),1146,1146,accessions or lines,Table S10,Assessed in at least two retained screens
+Candidates after excluding five screens (broader rule),608,608,accessions or lines,Table S10,Candidates among those assessed in at least two retained screens
+Candidates identified repeatedly after excluding five screens (broader rule),170,170,accessions or lines,Table S10,Candidates identified in at least two retained screens
+Observed proportion identified repeatedly after excluding five screens (broader rule),0.27960526315789475,28.0%,proportion,Table S10,Repeated divided by candidates
+Permutation median after excluding five screens (broader rule),0.21451104100946375,21.5%,proportion,Table S10,Median of the permutation distribution
+Lower limit of the central 95% permutation interval after excluding five screens (broader rule),0.1917808219178082,19.2%,proportion,Table S10,2.5th percentile of the permutation distribution
+Upper limit of the central 95% permutation interval after excluding five screens (broader rule),0.23765591066502317,23.8%,proportion,Table S10,97.5th percentile of the permutation distribution
+Two-sided empirical probability after excluding five screens (broader rule),0.00019998000199980003,0.0002,probability,Table S10,Two-sided empirical probability with the plus-one correction
+Smallest excess over the permutation median in four sensitivity analyses,5.126253295587454,5.1,percentage points,Table S10,Minimum observed minus permutation median among the four analyses with excess
+Largest excess over the permutation median in four sensitivity analyses,7.076631977294231,7.1,percentage points,Table S10,Maximum observed minus permutation median among the four analyses with excess
+Strongest-response-combination analysis: candidates,106,106,accessions or lines,Table S10,Candidates in the pareto_only analysis
+Strongest-response-combination analysis: candidates identified repeatedly,4,4,accessions or lines,Table S10,Candidates identified repeatedly in the pareto_only analysis
+Strongest-response-combination analysis: two-sided empirical probability,1.0,1.0,probability,Table S10,Observed proportion equal to the permutation median
+Clusters of independent screens at overlap threshold 0.50,20,20,clusters,Table S19,Clusters after combining screens that share at least half of the smaller screen
+Clusters containing more than one independent screen,6,6,clusters,Table S19,Clusters with at least two member screens
+Accessions or lines assessed in at least two clusters,119,119,accessions or lines,Table S19,Accessions or lines assessed in at least two clusters
+Candidates at the cluster level,84,84,accessions or lines,Table S19,Candidates among those assessed in at least two clusters
+Candidates identified repeatedly across clusters,46,46,accessions or lines,Table S19,Candidates identified in at least two clusters
+Observed proportion identified repeatedly across clusters,0.5476190476190477,54.8%,proportion,Table S19,Repeated divided by candidates
+Permutation median across clusters,0.4270248127340824,42.7%,proportion,Table S19,Median of the permutation distribution
+Lower limit of the central 95% interval across clusters,0.33333333333333326,33.3%,proportion,Table S19,2.5th percentile of the permutation distribution
+Upper limit of the central 95% interval across clusters,0.5227272727272727,52.3%,proportion,Table S19,97.5th percentile of the permutation distribution
+Two-sided empirical probability across clusters,0.0131986801319868,0.013,probability,Table S19,Two-sided empirical probability with the plus-one correction
+Repeated candidates identified within one cluster only,125,125,accessions or lines,Table S19,Repeated candidates whose qualifying screens fall in one cluster
+Repeated candidates identified across clusters,46,46,accessions or lines,Table S19,Repeated candidates whose qualifying screens fall in at least two clusters
+Analyses omitting one cluster in turn,20,20,analyses,Table S19,One analysis per cluster
+Distinct entries across the five studies,540,540,accessions or lines,Table S12a,Complete-case entries after each entry occurring in two studies is kept once
+Entries removed because they occur in two of the five studies,16,16,accessions or lines,Table S12a,Shared entries assigned to the earliest study
+Multidisease classifications with shared entries assigned to the earliest study,112,112,classifications,Table S12a,Observed total after assignment
+Exact expected mean with shared entries assigned to the earliest study,113.00859357901662,113.01,classifications,Table S12a,Exact mean of the summed fixed-margin distribution
+"Lower limit of the central 95% interval, earliest-study assignment",103,103,classifications,Table S12a,2.5th percentile
+"Upper limit of the central 95% interval, earliest-study assignment",123,123,classifications,Table S12a,97.5th percentile
+"Lower-tail probability, earliest-study assignment",0.4605587160354025,0.461,probability,Table S12a,Exact lower-tail probability
+"Upper-tail probability, earliest-study assignment",0.615964560488729,0.616,probability,Table S12a,Exact upper-tail probability
+Smallest lower-tail probability across the four Puerto Rico cutoffs,0.24929026844040567,0.25,probability,Table S12,Minimum of the exact lower-tail probabilities
+Largest lower-tail probability across the four Puerto Rico cutoffs,0.5401614321764678,0.54,probability,Table S12,Maximum of the exact lower-tail probabilities
+Smallest upper-tail probability across the four Puerto Rico cutoffs,0.5372078142877608,0.537,probability,Table S12,Minimum of the exact upper-tail probabilities
+Largest upper-tail probability across the four Puerto Rico cutoffs,0.8095231661610796,0.81,probability,Table S12,Maximum of the exact upper-tail probabilities
+Accessions listed in Table 3,28,28,accessions or lines,Table S18,Group A plus Group B
+Group A accessions (three qualifying screens),7,7,accessions or lines,Table S18,Accessions with three qualifying independent screens
+Group B accessions (two anthracnose screens plus a record for another disease; post hoc),21,21,accessions or lines,Table S18,Defined after inspection of Table S17; descriptive
+Group B accessions with a record for rust,13,13,accessions or lines,Table S18,Group B accessions whose diseases include rust
+Group B accessions with a record for grain mold,11,11,accessions or lines,Table S18,Group B accessions whose diseases include grain mold
+Group B accessions with a record for downy mildew,1,1,accessions or lines,Table S18,Group B accessions whose diseases include downy mildew
+Table 3 accessions with a breeding or agronomic statement in the cited papers,8,8,accessions or lines,Table S18,Accessions with a quoted statement

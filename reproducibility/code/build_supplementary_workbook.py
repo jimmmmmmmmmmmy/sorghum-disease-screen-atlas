@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Tables S1–S17 workbook from the supplied CSV files."""
+"""Build the Tables S1–S19 workbook from the supplied CSV files."""
 
 from __future__ import annotations
 
@@ -37,15 +37,53 @@ TABLES = (
     TableSpec("S7 Endpoints", "Observation counts for each disease endpoint", "Table_S7_Disease_Endpoint_Counts.csv", "Study description", "Counts by study, disease, endpoint, environment, scale, and germplasm role."),
     TableSpec("S8 Pareto fronts", "Accessions or lines on Pareto fronts within individual studies", "Table_S8_Pareto_Front_Summary.csv", "Secondary analysis", "An accession or line is on the Pareto front when no other accession or line performs at least as well on every endpoint and better on at least one."),
     TableSpec("S9 Candidate criteria", "Criteria used to identify candidates", "Table_S9_Candidate_Criteria.csv", "Candidate definitions", "Documented criteria applied to each experiment or assay."),
-    TableSpec("S10 Repeated findings", "Frequency of candidate identification across independent screens", "Table_S10_Repeated_Identification_Results.csv", "Primary analysis", "Observed and permutation results for repeated candidate identification."),
+    TableSpec(
+        "S10 Repeated findings",
+        "Frequency of candidate identification across independent screens",
+        "Table_S10_Repeated_Identification_Results.csv",
+        "Primary analysis",
+        "Observed and permutation results for repeated candidate identification (10,000 permutations, seed 20260714; P = 0.0002 is the minimum attainable), including outcome-selected screen exclusions. Blank cells were not computed for the added sensitivity rows; the sensitivity check restricted to candidates with calls for multiple diseases ('multiple_disease_calls_only') has no candidate assessed in two screens and cannot be tested.",
+    ),
     TableSpec("S11 Study questions", "Numerical results for the two study questions", "Table_S11_Study_Question_Results.csv", "Results summary", "Study-specific disease overlap and repeated candidate identification."),
-    TableSpec("S12 Thresholds", "Results obtained with alternative disease-score thresholds", "Table_S12_Threshold_Sensitivity.csv", "Sensitivity analysis", "Puerto Rico disease means classified at four prespecified cutoffs."),
-    TableSpec("S12a Disease overlap", "Disease overlap expected from the candidate counts in each study", "Table_S12a_Disease_Overlap_Distribution.csv", "Primary analysis", "Exact results preserving the candidate count for each disease within each study."),
-    TableSpec("S13 Reported results", "Sources and calculations for numerical values reported in the manuscript", "Table_S13_Reported_Results_and_Sources.csv", "Reproducibility", "The table gives the source and calculation for each numerical result."),
+    TableSpec(
+        "S12 Thresholds",
+        "Results obtained with alternative disease-score thresholds",
+        "Table_S12_Threshold_Sensitivity.csv",
+        "Sensitivity analysis",
+        "Puerto Rico disease means classified at four prespecified cutoffs, with the exact fixed-margin test at each cutoff (Puerto Rico margins vary with the cutoff while the other four studies retain their primary criteria).",
+    ),
+    TableSpec(
+        "S12a Disease overlap",
+        "Disease overlap expected from the candidate counts in each study",
+        "Table_S12a_Disease_Overlap_Distribution.csv",
+        "Primary analysis",
+        "Exact results preserving the candidate count for each disease within each study. Rows with the suffix '__earliest_study' repeat the exact test keeping each of the 16 entries shared by two of the five studies only in its earliest study (counts only; shared entries are not listed).",
+    ),
+    TableSpec(
+        "S13 Reported results",
+        "Sources and calculations for numerical values reported in the manuscript",
+        "Table_S13_Reported_Results_and_Sources.csv",
+        "Reproducibility",
+        "The table gives the source and calculation for each numerical result. Eight rows (numeric results 1350, 48124, 911, 328, 47637, 487, 44100, and 39106) are supplement-only traceability rows for Tables S7 and S8.",
+    ),
     TableSpec("S14 Publications", "Publications reviewed from the Prom bibliography", "Table_S14_Publications_Reviewed.csv", "Literature review", "Publication citations and extent of review within the defined citation network."),
     TableSpec("S15 Source review", "Sources found through one round of citation tracing", "Table_S15_Citation_Tracing_Sources.csv", "Literature review", "Availability, relevance, source relationships, and rights information."),
     TableSpec("S16 Identifier searches", "Identifier searches for references without recoverable titles", "Table_S16_Unresolved_References.csv", "Literature review", "Citation strings and identifier searches recorded on 14 July 2026."),
     TableSpec("S17 Repeated candidates", "Accessions or lines identified in at least two independent screens", "Table_S17_Repeated_Candidates.csv", "Summary of repeatedly identified candidates", "The 171 candidates, diseases, qualifying screens, and source citations."),
+    TableSpec(
+        "S18 Table 3 sources",
+        "Source statements for accessions in Table 3",
+        "Table_S18_Source_Statements_for_Table_3.csv",
+        "Repeated candidates (Table 3)",
+        "Quotations from cited papers for the 28 accessions in Table 3 on each paper's own scale; origin, breeding, and testing-scope columns are as reported by the sources. Group B was defined after inspection of Table S17 (post hoc) and is descriptive. PI 534145: Prom et al. 2016 (Table 1, p. 104) lists it (origin Rhodesia) as anthracnose R in 2008 and S in 2009, with downy mildew incidence 77.0% (reaction S).",
+    ),
+    TableSpec(
+        "S19 Screen clusters",
+        "Screen clusters and permutation results allowing for shared germplasm",
+        "Table_S19_Screen_Clusters.csv",
+        "Sensitivity analysis",
+        "Screens sharing at least a stated fraction of the accessions of the smaller screen were combined into clusters (overlap thresholds 0.25, 0.50, 0.75; 0.50 is reported). Components: permutation after combining screens, leave-one-cluster-out sensitivity, within- vs. cross-cluster repeated candidates, and cluster membership at 0.50. P = 0.0002 is the minimum attainable with 10,000 permutations (seed 20260714).",
+    ),
 )
 
 
@@ -99,6 +137,10 @@ def scalar(value: str, header: str) -> object:
             "Reference count captured",
             "Citation-tracing depth",
             "Number of qualifying independent screens",
+            "Overlap threshold",
+            "Upper-tail empirical P",
+            "Two-sided empirical P",
+            "Observed minus permutation median (percentage points)",
         }
         or any(
             phrase in header.lower()
@@ -171,7 +213,7 @@ def style_sheet(worksheet, row_count: int, column_count: int) -> None:
 
 
 def normalize_xlsx(source: Path, output: Path) -> None:
-    timestamp = (2026, 8, 25, 0, 0, 0)
+    timestamp = (2026, 12, 18, 21, 55, 0)
     with ZipFile(source, "r") as input_zip, ZipFile(
         output, "w", compression=ZIP_DEFLATED, compresslevel=9
     ) as output_zip:
@@ -183,7 +225,7 @@ def normalize_xlsx(source: Path, output: Path) -> None:
             if name == "docProps/core.xml":
                 payload = re.sub(
                     rb"(<dcterms:modified[^>]*>)[^<]*(</dcterms:modified>)",
-                    rb"\g<1>2026-08-25T00:00:00Z\g<2>",
+                    rb"\g<1>2026-12-18T21:55:00Z\g<2>",
                     payload,
                 )
             output_zip.writestr(info, payload)
@@ -194,7 +236,7 @@ def build(tables_dir: Path, output: Path) -> dict[str, object]:
     workbook.remove(workbook.active)
     workbook.properties.title = "Sorghum disease-screen supplementary tables"
     workbook.properties.creator = "James Liu; Louis K. Prom; Ezekiel Ahn"
-    fixed_time = datetime(2026, 8, 25, tzinfo=timezone.utc).replace(tzinfo=None)
+    fixed_time = datetime(2026, 12, 18, 21, 55, 0, tzinfo=timezone.utc).replace(tzinfo=None)
     workbook.properties.created = fixed_time
     workbook.properties.modified = fixed_time
 
@@ -236,8 +278,8 @@ def build(tables_dir: Path, output: Path) -> dict[str, object]:
     expected_sheets = ["README", *(spec.sheet for spec in TABLES)]
     if check.sheetnames != expected_sheets:
         raise ValueError("Worksheet order changed after saving")
-    if check["S12a Disease overlap"].max_row != 7:
-        raise ValueError("Table S12a must contain six results")
+    if check["S12a Disease overlap"].max_row != 13:
+        raise ValueError("Table S12a must contain twelve results")
     registry = check["S17 Repeated candidates"]
     if registry.max_row != 172:
         raise ValueError("Table S17 must contain 171 candidates")
@@ -248,14 +290,18 @@ def build(tables_dir: Path, output: Path) -> dict[str, object]:
         raise ValueError(
             "Table S17 must contain 78 same-disease and 93 different-disease candidates"
         )
+    if check["S18 Table 3 sources"].max_row != 29:
+        raise ValueError("Table S18 must contain 28 rows")
+    if check["S19 Screen clusters"].max_row != 64:
+        raise ValueError("Table S19 must contain 63 rows")
     check.close()
 
     return {
         "validation": "PASS",
         "output": str(output),
         "sha256": sha256(output),
-        "worksheets": 19,
-        "supplementary_tables": 18,
+        "worksheets": 21,
+        "supplementary_tables": 20,
         "repeated_candidates": 171,
         "same_disease": 78,
         "different_diseases_only": 93,

@@ -1,6 +1,6 @@
 # Sorghum disease screen atlas
 
-Code and supplementary files for *Repeated Identification of Candidate Germplasm Across Published Sorghum Disease Screens* (manuscript version 23).
+Code and supplementary files for *Repeated Identification of Candidate Germplasm Across Published Sorghum Disease Screens*.
 
 ## Start here
 
@@ -8,7 +8,7 @@ Code and supplementary files for *Repeated Identification of Candidate Germplasm
 | --- | --- |
 | The 171 candidates identified more than once | [Candidate registry](supplement/Recurrent_Candidate_Registry.csv) |
 | The main calculations | [Analysis notebook](reproducibility/code/02_manuscript_analyses.ipynb) |
-| Tables S1 to S17 | [Supplementary workbook](supplement/Supplementary_Tables_S1-S17.xlsx) |
+| Tables S1 to S19 | [Supplementary workbook](supplement/Supplementary_Tables_S1-S19.xlsx) |
 | Figure source data | [Figure data](https://github.com/jimmmmmmmmmmmy/sorghum-disease-screen-atlas/tree/main/reproducibility/data/figure_source_data) |
 | Individual rebuild commands | [Code guide](reproducibility/code/README.txt) |
 

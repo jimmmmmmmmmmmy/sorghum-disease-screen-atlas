@@ -88,7 +88,13 @@ To rebuild the supplementary workbook:
 
    python build_supplementary_workbook.py \
        --tables-dir ../data/supplementary_tables \
-       --output /path/to/Supplementary_Tables_S1-S17.xlsx
+       --output /path/to/Supplementary_Tables_S1-S19.xlsx
+
+To run the screen-exclusion and screen-cluster sensitivity analyses:
+
+   python revision_analyses.py \
+       --repo-root ../.. \
+       --output-dir /path/to/revision_outputs
 
 DATA PROVIDED FOR REPRODUCTION
 
