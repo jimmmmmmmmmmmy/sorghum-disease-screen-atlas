@@ -100,7 +100,7 @@ Exact expected mean with shared entries assigned to the earliest study,113.00859
 "Upper-tail probability, earliest-study assignment",0.615964560488729,0.616,probability,Table S12a,Exact upper-tail probability
 Smallest lower-tail probability across the four Puerto Rico cutoffs,0.24929026844040567,0.25,probability,Table S12,Minimum of the exact lower-tail probabilities
 Largest lower-tail probability across the four Puerto Rico cutoffs,0.5401614321764678,0.54,probability,Table S12,Maximum of the exact lower-tail probabilities
-Smallest upper-tail probability across the four Puerto Rico cutoffs,0.5372078142877608,0.537,probability,Table S12,Minimum of the exact upper-tail probabilities
+Smallest upper-tail probability across the four Puerto Rico cutoffs,0.5372078142877608,0.54,probability,Table S12,Minimum of the exact upper-tail probabilities
 Largest upper-tail probability across the four Puerto Rico cutoffs,0.8095231661610796,0.81,probability,Table S12,Maximum of the exact upper-tail probabilities
 Accessions listed in Table 3,28,28,accessions or lines,Table S18,Group A plus Group B
 Group A accessions (three qualifying screens),7,7,accessions or lines,Table S18,Accessions with three qualifying independent screens
@@ -108,4 +108,4 @@ Group B accessions (two anthracnose screens plus a record for another disease; p
 Group B accessions with a record for rust,13,13,accessions or lines,Table S18,Group B accessions whose diseases include rust
 Group B accessions with a record for grain mold,11,11,accessions or lines,Table S18,Group B accessions whose diseases include grain mold
 Group B accessions with a record for downy mildew,1,1,accessions or lines,Table S18,Group B accessions whose diseases include downy mildew
-Table 3 accessions with a breeding or agronomic statement in the cited papers,8,8,accessions or lines,Table S18,Accessions with a quoted statement
+Table 3 accessions with a breeding or agronomic statement in the cited papers,8,8,accessions or lines,Table S18,Accessions in Table 3 with an accession-level breeding or agronomic statement

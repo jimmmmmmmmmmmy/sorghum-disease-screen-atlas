@@ -75,7 +75,7 @@ TABLES = (
         "Source statements for accessions in Table 3",
         "Table_S18_Source_Statements_for_Table_3.csv",
         "Repeated candidates (Table 3)",
-        "Quotations from cited papers for the 28 accessions in Table 3 on each paper's own scale; origin, breeding, and testing-scope columns are as reported by the sources. Group B was defined after inspection of Table S17 (post hoc) and is descriptive. PI 534145: Prom et al. 2016 (Table 1, p. 104) lists it (origin Rhodesia) as anthracnose R in 2008 and S in 2009, with downy mildew incidence 77.0% (reaction S).",
+        "Quotations from cited papers for the 28 accessions in Table 3 on each paper's own scale; origin, breeding, and testing-scope columns are as reported by the sources. Group B was defined after inspection of Table S17 (post hoc) and is descriptive. PI 534145: Prom et al. 2016b (Table 1, p. 104) lists it (origin Rhodesia) as anthracnose R in 2008 and S in 2009, with downy mildew incidence 77.0% (reaction S).",
     ),
     TableSpec(
         "S19 Screen clusters",
