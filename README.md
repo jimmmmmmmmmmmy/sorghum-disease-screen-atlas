@@ -1,6 +1,6 @@
 # Sorghum disease screen atlas
 
-Code and supplementary files for *Repeated Identification of Candidate Germplasm Across Published Sorghum Disease Screens*.
+Code and supplementary files for *Repeated Identification of Candidate Germplasm in a Citation-Traced Archive of Published Sorghum Disease Screens*.
 
 ## Start here
 
