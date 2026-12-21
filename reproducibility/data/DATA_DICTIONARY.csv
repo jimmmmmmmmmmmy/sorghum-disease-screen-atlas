@@ -4,7 +4,7 @@ analysis_inputs/Fixed_Margin_Comparison_Blocks.csv,CSV,Sample sizes candidate co
 analysis_inputs/Recurrence_Analysis_Matrix_Anonymous.csv,CSV,Anonymous candidate classifications for 3655 accessions or lines across 34 independent screens,No,No,Calculates repeated candidate identification by permutation
 analysis_inputs/Recurrent_Candidate_Qualifying_Memberships.csv,CSV,The 401 qualifying observations for the 171 candidates identified repeatedly,Yes,No,Reconstructs the candidate registry and its source citations
 aggregate_data/AGGREGATE_OUTPUT_CHECKSUMS.txt,Text,SHA-256 values for the five supplied result files,No,No,Checks the derived numerical files
-aggregate_data/CURRENT_OUTPUT_MANIFEST.json,JSON,File details and reported numerical results,No,No,Records the v23 calculation results and file checksums
+aggregate_data/CURRENT_OUTPUT_MANIFEST.json,JSON,File details and reported numerical results,No,No,Records the reported calculation results and file checksums
 aggregate_data/Recurrent_Candidate_Registry.csv,CSV,Detailed derived registry of the 171 candidates identified repeatedly,Yes,No,Checks candidate names screen counts disease patterns and citations
 aggregate_data/Repeated_Identification_Summary.csv,CSV,Observed and permutation results for repeated candidate identification,No,No,Reports the numerical results used in the manuscript
 aggregate_data/Repeated_Identification_Permutation_Distribution.csv,CSV,Results from the 10000 seeded permutations,No,No,Supports the reported interval and empirical probability

@@ -23,6 +23,7 @@ The remaining Python files have distinct roles:
   build_recurrent_registry.py      Rebuilds the table of 171 repeatedly identified candidates.
   generate_figures.py              Rebuilds Figures 1 to 3 and Figure S1.
   build_supplementary_workbook.py  Rebuilds the supplementary workbook.
+  revision_analyses.py             Runs the screen-exclusion and screen-cluster sensitivity analyses.
 
 RUN THE ANALYSES
 
@@ -94,7 +95,7 @@ To run the screen-exclusion and screen-cluster sensitivity analyses:
 
    python revision_analyses.py \
        --repo-root ../.. \
-       --output-dir /path/to/revision_outputs
+       --output-dir /path/to/sensitivity_outputs
 
 DATA PROVIDED FOR REPRODUCTION
 
