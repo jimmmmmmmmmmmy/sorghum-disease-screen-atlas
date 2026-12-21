@@ -64,7 +64,7 @@ TABLES = (
         "Sources and calculations for numerical values reported in the manuscript",
         "Table_S13_Reported_Results_and_Sources.csv",
         "Reproducibility",
-        "The table gives the source and calculation for each numerical result. Eight rows (numeric results 1350, 48124, 911, 328, 47637, 487, 44100, and 39106) are supplement-only traceability rows for Tables S7 and S8.",
+        "The table gives the source and calculation for each numerical result, including supplementary traceability rows for Tables S1, S7, S8, S10, S19, and Fig. S1 that are not stated as standalone numbers in the main manuscript. Some of these values appear in the Fig. S1 caption or in the response to reviewers.",
     ),
     TableSpec("S14 Publications", "Publications reviewed from the Prom bibliography", "Table_S14_Publications_Reviewed.csv", "Literature review", "Publication citations and extent of review within the defined citation network."),
     TableSpec("S15 Source review", "Sources found through one round of citation tracing", "Table_S15_Citation_Tracing_Sources.csv", "Literature review", "Availability, relevance, source relationships, and rights information."),
