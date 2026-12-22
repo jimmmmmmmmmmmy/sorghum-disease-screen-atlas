@@ -9,7 +9,7 @@ Code and supplementary files for *Repeated Identification of Candidate Germplasm
 | The 171 candidates identified more than once | [Candidate registry](supplement/Recurrent_Candidate_Registry.csv) |
 | The main calculations | [Analysis notebook](reproducibility/code/02_manuscript_analyses.ipynb) |
 | Tables S1 to S18 | [Supplementary workbook](supplement/Supplementary_Tables_S1-S18.xlsx) |
-| Figure source data | [Figure data](https://github.com/jimmmmmmmmmmmy/sorghum-disease-screen-atlas/tree/main/reproducibility/data/figure_source_data) |
+| Figure source data | [Figure data](reproducibility/data/figure_source_data) |
 | Individual rebuild commands | [Code guide](reproducibility/code/README.txt) |
 
 ## What we found

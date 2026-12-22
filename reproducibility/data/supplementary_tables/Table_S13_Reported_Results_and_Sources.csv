@@ -90,8 +90,8 @@ Smallest upper-tail probability across the four Puerto Rico cutoffs,0.5372078142
 Largest upper-tail probability across the four Puerto Rico cutoffs,0.8095231661610796,0.810,probability,Table S12,Maximum of the exact upper-tail probabilities
 Five-screen historical-retesting exclusion: observed candidates,608.0,608,accessions or lines,Table S10,Row excluding_outcome_selected_screens_broad (29 retained independent screens)
 Five-screen historical-retesting exclusion: repeatedly identified candidates,170.0,170,accessions or lines,Table S10,Row excluding_outcome_selected_screens_broad (29 retained independent screens)
-Five-screen historical-retesting exclusion: observed repeated proportion,0.27960526315789475,28.0%,percent,Table S10,170 / 608 = 0.279605
-Five-screen historical-retesting exclusion: permutation median repeated proportion,0.2145110410094637,21.5%,percent,Table S10,"10,000 permutations (seed 20260714)"
-Five-screen historical-retesting exclusion: lower limit of central 95% permutation interval,0.1917808219178082,19.2%,percent,Table S10,"2.5th percentile of 10,000 permutations (seed 20260714)"
-Five-screen historical-retesting exclusion: upper limit of central 95% permutation interval,0.2376559106650231,23.8%,percent,Table S10,"97.5th percentile of 10,000 permutations (seed 20260714)"
+Five-screen historical-retesting exclusion: observed repeated proportion,0.27960526315789475,28.0%,proportion,Table S10,170 / 608 = 0.279605
+Five-screen historical-retesting exclusion: permutation median repeated proportion,0.2145110410094637,21.5%,proportion,Table S10,"10,000 permutations (seed 20260714)"
+Five-screen historical-retesting exclusion: lower limit of central 95% permutation interval,0.1917808219178082,19.2%,proportion,Table S10,"2.5th percentile of 10,000 permutations (seed 20260714)"
+Five-screen historical-retesting exclusion: upper limit of central 95% permutation interval,0.2376559106650231,23.8%,proportion,Table S10,"97.5th percentile of 10,000 permutations (seed 20260714)"
 Five-screen historical-retesting exclusion: two-sided empirical P,0.0001999800019998,0.0002,probability,Table S10,"Two-sided empirical P with plus-one correction (10,000 permutations)"

@@ -75,7 +75,7 @@ TABLES = (
         "Screen clusters and permutation results allowing for shared germplasm",
         "Table_S18_Screen_Clusters.csv",
         "Sensitivity analysis",
-        "Screens sharing at least a stated fraction of the accessions of the smaller screen were combined into clusters (overlap thresholds 0.25, 0.50, 0.75; 0.50 is reported). Components: permutation after combining screens, leave-one-cluster-out sensitivity, within- vs. cross-cluster repeated candidates, and cluster membership at 0.50. P = 0.0002 is the minimum attainable with 10,000 permutations (seed 20260714).",
+        "Screens sharing at least a stated fraction of the accessions or lines of the smaller screen were combined into clusters (overlap thresholds 0.25, 0.50, and 0.75; 0.50 is reported in the main text). Components: permutation results after combining screens into clusters (10,000 permutations, seed 20260714) and cluster membership of the 34 independent screens at the 0.50 threshold.",
     ),
 )
 

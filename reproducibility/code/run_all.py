@@ -287,6 +287,43 @@ def run_analysis(design: pd.DataFrame, analysis_id: str) -> dict[str, object]:
     return {"analysis_id": analysis_id, **obs, **summary}
 
 
+SCREEN_DESCRIPTIONS = {
+    'experiment:gaffoor_pennsylvania_anthracnose_selected_subset_2016': 'Gaffoor et al. (2021), 35 accessions or lines assessed, anthracnose.',
+    'experiment:panelA_pr_multidisease': 'Prom et al. (2022b), 199 accessions or lines assessed, anthracnose, grain mold, rust.',
+    'experiment:prom_ethiopia_subset_isabela_2019_2020': 'Prom et al. (2022a), 97 accessions or lines assessed, anthracnose.',
+    'experiment:prom_senegal_grain_mold_2022_two_location_trial': 'Prom et al. (2026), 24 accessions or lines assessed, grain mold.',
+    'experiment:prom_senegal_long_smut_grain_mold_2011_2012': 'Prom et al. (2017a, 2018), 23 and 30 accessions or lines assessed (two datasets), grain mold, long smut.',
+    'experiment:prom_zonate_leaf_spot_burleson_2021': 'Prom and Isakeit (2022), 68 accessions or lines assessed, zonate leaf spot.',
+    'experiment:prom_sap_grain_mold_texas_2020': 'Prom et al. (2020b), 306 accessions or lines assessed, grain mold.',
+    'experiment:prom_sap_head_smut_p5_p6_2021': 'Prom et al. (2021), 31 and 40 accessions or lines assessed (two datasets), head smut pathotypes 5 and 6.',
+    'experiment:prom_sap_texas_anthracnose_2019': 'Prom et al. (2019), 374 accessions or lines assessed, anthracnose.',
+    'experiment:uganda_downy_mildew_two_location_2016': 'Kumi et al. (2019), 100 accessions or lines assessed, downy mildew.',
+    'experiment:ethiopian_field_anthracnose_multisite': 'Birhanu et al. (2024), 358 accessions or lines assessed, anthracnose.',
+    'experiment:ref_aragaw_terefe_eastern_ethiopia_anthracnose_2024': 'Aragaw and Terefe (2024), 49 accessions or lines assessed, anthracnose.',
+    'experiment:ref_girma_ethiopian_head_smut_2019': 'Girma et al. (2019), 1,425 accessions or lines assessed, head smut.',
+    'experiment:prom_senegal_seed_quality_2018': 'Cuevas et al. (2018), 158 accessions or lines assessed, anthracnose, grain mold.',
+    'experiment:prom_senegal_seedling_head_smut_p5_2022': 'Ahn et al. (2022a), 167 accessions or lines assessed, head smut seedling spot.',
+    'experiment:senegal_seedling_anthracnose': 'Ahn et al. (2022b), 163 accessions or lines assessed, anthracnose.',
+    'experiment:prom_four_country_anthracnose_2007_2008_pr': 'Prom et al. (2012), 74 accessions or lines assessed, anthracnose.',
+    'experiment:prom_weather_anthracnose_texas_2009_paired_crop_regrowth': 'Prom et al. (2015), 70 accessions or lines assessed, anthracnose.',
+    'experiment:prom_sudan_anthracnose_2020': 'Cuevas and Prom (2020), 318 accessions or lines assessed, anthracnose.',
+    'experiment:prom_sudan_rust_2025': 'Cuevas and Prom (2025a), 268 accessions or lines assessed, rust.',
+    'experiment:barbosa_sete_lagoas_two_nursery_downy_mildew': 'Barbosa et al. (2005), 41 accessions or lines assessed, downy mildew.',
+    'experiment:erpelding_isabela_anthracnose_2007_2008_campaign': 'Erpelding (2010a, 2011), 160 and 172 accessions or lines assessed (two datasets), anthracnose.',
+    'experiment:erpelding_isabela_mali_anthracnose_2004_2005_campaign': 'Erpelding (2008, 2010b), 146 and 97 accessions or lines assessed (two datasets), anthracnose.',
+    'experiment:icrisat_patancheru_grain_mold_2006_2007': 'Kumar et al. (2008), 25 accessions or lines assessed, grain mold.',
+    'experiment:prom_accession_anthracnose_grain_mold_texas_2010_2015': 'Prom et al. (2020c), 49 accessions or lines assessed, anthracnose, grain mold.',
+    'experiment:prom_chinese_shared_panel_college_station_2005_2006_screening_program': 'Prom et al. (2007, 2008), 40 and 44 accessions or lines assessed (two datasets), anthracnose, downy mildew, ergot.',
+    'experiment:prom_converted_panel_texas_2008_2009': 'Prom et al. (2016b, 2017b), 65 accessions or lines assessed (two datasets), anthracnose, downy mildew, grain mold.',
+    'experiment:prom_ethiopia_anthracnose_2019': 'Cuevas et al. (2019), 334 accessions or lines assessed, anthracnose.',
+    'experiment:prom_fusarium_grain_mold_panels_isabela_2006': 'Prom and Erpelding (2009, 2013), 63 and 42 accessions or lines assessed (two datasets), grain mold.',
+    'experiment:prom_mali_anthracnose_isabela_2003': 'Erpelding and Prom (2004), 286 accessions or lines assessed, anthracnose.',
+    'experiment:prom_mozambique_anthracnose_isabela_2004': 'Erpelding and Prom (2006), 24 accessions or lines assessed, anthracnose.',
+    'experiment:prom_zimbabwe_rust_isabela_2011': 'Cuevas et al. (2012), 68 accessions or lines assessed, rust.',
+    'experiment:sweet_sorghum_multilocation_anthracnose': 'Cuevas et al. (2023), 272 accessions or lines assessed, anthracnose.',
+    'experiment_set:sharma_minicore_anthracnose_2009_2010+sharma_minicore_leaf_blight_2009_2010+sharma_minicore_rust_2010': 'Sharma et al. (2012), 243 accessions or lines assessed, anthracnose, leaf blight, rust.',
+}
+
 def build_screen_clusters(
     screens: list[str], assessed_by_screen: dict[str, set[str]], theta: float
 ) -> list[list[str]]:
@@ -439,6 +476,7 @@ def run_sensitivity_analyses(repo_root: Path, output_dir: Path) -> None:
                         "cluster": f"C{idx + 1:02d}",
                         "screen_id": sid,
                         "is_representative": sid in rep_screens,
+                        "description": SCREEN_DESCRIPTIONS.get(sid, ""),
                     }
                     for idx, comp in enumerate(clusters)
                     for sid in comp
