@@ -8,7 +8,7 @@ Code and supplementary files for *Repeated Identification of Candidate Germplasm
 | --- | --- |
 | The 171 candidates identified more than once | [Candidate registry](supplement/Recurrent_Candidate_Registry.csv) |
 | The main calculations | [Analysis notebook](reproducibility/code/02_manuscript_analyses.ipynb) |
-| Tables S1 to S19 | [Supplementary workbook](supplement/Supplementary_Tables_S1-S19.xlsx) |
+| Tables S1 to S18 | [Supplementary workbook](supplement/Supplementary_Tables_S1-S18.xlsx) |
 | Figure source data | [Figure data](https://github.com/jimmmmmmmmmmmy/sorghum-disease-screen-atlas/tree/main/reproducibility/data/figure_source_data) |
 | Individual rebuild commands | [Code guide](reproducibility/code/README.txt) |
 
@@ -37,7 +37,7 @@ python reproducibility/code/run_all.py \
   --output-dir ../sorghum-atlas-results
 ```
 
-This reruns both notebooks and rebuilds the calculated result tables and candidate registries. To work through the notebooks interactively, run `jupyter lab reproducibility/code`.
+This reruns both notebooks, runs the sensitivity analyses, and rebuilds the calculated result tables and candidate registries. To work through the notebooks interactively, run `jupyter lab reproducibility/code`.
 
 The exact fixed-margin calculation is in the [analysis notebook](reproducibility/code/02_manuscript_analyses.ipynb). It uses a hypergeometric distribution for two-disease comparisons, conditional enumeration for three-disease comparisons, and discrete convolution to combine the five study distributions.
 

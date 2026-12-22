@@ -18,12 +18,11 @@ This notebook is also saved with executed cells.
 
 The remaining Python files have distinct roles:
 
-  run_all.py                       Executes both notebooks and checks the results.
+  run_all.py                       Executes both notebooks, runs the sensitivity analyses, and checks the results.
   validate_release.py              Checks recalculated results and repository files.
   build_recurrent_registry.py      Rebuilds the table of 171 repeatedly identified candidates.
   generate_figures.py              Rebuilds Figures 1 to 3 and Figure S1.
   build_supplementary_workbook.py  Rebuilds the supplementary workbook.
-  revision_analyses.py             Runs the screen-exclusion and screen-cluster sensitivity analyses.
 
 RUN THE ANALYSES
 
@@ -37,11 +36,12 @@ RUN THE ANALYSES
    python run_all.py --package-root /path/to/package --output-dir /path/to/results
 
 The results directory will contain executed copies of both notebooks, four
-analysis tables, a reconstructed copy of the candidate registry, and
-analysis_validation.json. A successful run reports that all values agree.
+analysis tables, the screen-exclusion and screen-cluster sensitivity outputs,
+a reconstructed copy of the candidate registry, and analysis_validation.json.
+A successful run reports that all values agree.
 
 The notebooks use paths relative to this package when opened from this
-directory. `run_all.py` supplies the package and result locations automatically.
+directory. run_all.py supplies the package and result locations automatically.
 
 SCIENTIFIC CALCULATIONS
 
@@ -85,17 +85,11 @@ To regenerate the manuscript figures from the supplied figure data:
 Figure generation uses installed Arial regular and bold faces. Plot text is
 Arial 9 pt, and panel letters are Arial 14 pt bold, matching the manuscript.
 
-To rebuild the supplementary workbook:
+To rebuild the supplementary workbook (Tables S1 to S18):
 
    python build_supplementary_workbook.py \
        --tables-dir ../data/supplementary_tables \
-       --output /path/to/Supplementary_Tables_S1-S19.xlsx
-
-To run the screen-exclusion and screen-cluster sensitivity analyses:
-
-   python revision_analyses.py \
-       --repo-root ../.. \
-       --output-dir /path/to/sensitivity_outputs
+       --output /path/to/Supplementary_Tables_S1-S18.xlsx
 
 DATA PROVIDED FOR REPRODUCTION
 

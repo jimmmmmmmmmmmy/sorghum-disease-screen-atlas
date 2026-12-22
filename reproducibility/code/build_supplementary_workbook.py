@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Tables S1–S19 workbook from the supplied CSV files."""
+"""Build the Tables S1–S18 workbook from the supplied CSV files."""
 
 from __future__ import annotations
 
@@ -71,16 +71,9 @@ TABLES = (
     TableSpec("S16 Identifier searches", "Identifier searches for references without recoverable titles", "Table_S16_Unresolved_References.csv", "Literature review", "Citation strings and identifier searches recorded on 14 July 2026."),
     TableSpec("S17 Repeated candidates", "Accessions or lines identified in at least two independent screens", "Table_S17_Repeated_Candidates.csv", "Summary of repeatedly identified candidates", "The 171 candidates, diseases, qualifying screens, and source citations."),
     TableSpec(
-        "S18 Table 3 sources",
-        "Source statements for accessions in Table 3",
-        "Table_S18_Source_Statements_for_Table_3.csv",
-        "Repeated candidates (Table 3)",
-        "Quotations from cited papers for the 28 accessions in Table 3, on each paper's own scale. Origin, breeding, and testing-scope columns are as reported by the sources.",
-    ),
-    TableSpec(
-        "S19 Screen clusters",
+        "S18 Screen clusters",
         "Screen clusters and permutation results allowing for shared germplasm",
-        "Table_S19_Screen_Clusters.csv",
+        "Table_S18_Screen_Clusters.csv",
         "Sensitivity analysis",
         "Screens sharing at least a stated fraction of the accessions of the smaller screen were combined into clusters (overlap thresholds 0.25, 0.50, 0.75; 0.50 is reported). Components: permutation after combining screens, leave-one-cluster-out sensitivity, within- vs. cross-cluster repeated candidates, and cluster membership at 0.50. P = 0.0002 is the minimum attainable with 10,000 permutations (seed 20260714).",
     ),
@@ -290,18 +283,16 @@ def build(tables_dir: Path, output: Path) -> dict[str, object]:
         raise ValueError(
             "Table S17 must contain 78 same-disease and 93 different-disease candidates"
         )
-    if check["S18 Table 3 sources"].max_row != 29:
-        raise ValueError("Table S18 must contain 28 rows")
-    if check["S19 Screen clusters"].max_row != 64:
-        raise ValueError("Table S19 must contain 63 rows")
+    if check["S18 Screen clusters"].max_row != 64:
+        raise ValueError("Table S18 must contain 63 rows")
     check.close()
 
     return {
         "validation": "PASS",
         "output": str(output),
         "sha256": sha256(output),
-        "worksheets": 21,
-        "supplementary_tables": 20,
+        "worksheets": 20,
+        "supplementary_tables": 19,
         "repeated_candidates": 171,
         "same_disease": 78,
         "different_diseases_only": 93,

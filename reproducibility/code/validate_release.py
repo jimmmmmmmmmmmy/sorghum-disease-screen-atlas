@@ -274,7 +274,7 @@ def validate(
             "figures/Figure_2.tif",
             "figures/Figure_3.tif",
             "supplement/Figure_S1.pdf",
-            "supplement/Supplementary_Tables_S1-S19.xlsx",
+            "supplement/Supplementary_Tables_S1-S18.xlsx",
             "supplement/Recurrent_Candidate_Registry.csv",
             "reproducibility/code/01_data_overview.ipynb",
             "reproducibility/code/02_manuscript_analyses.ipynb",
@@ -434,7 +434,7 @@ def validate(
             if b"Arial" not in pdf_bytes or b"DejaVu" in pdf_bytes:
                 failures.append("Figure S1 must embed Arial and exclude DejaVu Sans")
 
-        workbook_path = package_root / "supplement" / "Supplementary_Tables_S1-S19.xlsx"
+        workbook_path = package_root / "supplement" / "Supplementary_Tables_S1-S18.xlsx"
         workbook_checks: dict[str, object] = {}
         if workbook_path.is_file():
             workbook = load_workbook(workbook_path, read_only=True, data_only=True)
@@ -442,15 +442,13 @@ def validate(
                 "worksheets": len(workbook.sheetnames),
                 "table_s12a_rows": workbook["S12a Disease overlap"].max_row - 1,
                 "table_s17_rows": workbook["S17 Repeated candidates"].max_row - 1,
-                "table_s18_rows": workbook["S18 Table 3 sources"].max_row - 1,
-                "table_s19_rows": workbook["S19 Screen clusters"].max_row - 1,
+                "table_s18_rows": workbook["S18 Screen clusters"].max_row - 1,
             }
             if workbook_checks != {
-                "worksheets": 21,
+                "worksheets": 20,
                 "table_s12a_rows": 12,
                 "table_s17_rows": 171,
-                "table_s18_rows": 28,
-                "table_s19_rows": 63,
+                "table_s18_rows": 63,
             }:
                 failures.append(f"Supplementary workbook counts changed: {workbook_checks}")
             workbook.close()
