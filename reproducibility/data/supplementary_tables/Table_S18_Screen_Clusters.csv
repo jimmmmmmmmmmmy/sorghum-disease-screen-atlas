@@ -29,36 +29,36 @@ Repeated candidates within and across clusters,cross_cluster_theta0.5,0.5,20,,,,
 Repeated candidates within and across clusters,within_cluster_only_theta0.75,0.75,23,,,,,,,,,,,,,,,94,Repeated candidates identified within one cluster only (of 171 repeatedly identified candidates).
 Repeated candidates within and across clusters,cross_cluster_theta0.75,0.75,23,,,,,,,,,,,,,,,77,Repeated candidates identified across clusters (of 171 repeatedly identified candidates).
 Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C01,experiment:gaffoor_pennsylvania_anthracnose_selected_subset_2016,,Member screen.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C01,experiment:panelA_pr_multidisease,,Representative screen of the cluster.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C01,experiment:panelA_pr_multidisease,,Member screen.
 Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C01,experiment:prom_ethiopia_subset_isabela_2019_2020,,Member screen.
 Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C01,experiment:prom_senegal_grain_mold_2022_two_location_trial,,Member screen.
 Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C01,experiment:prom_senegal_long_smut_grain_mold_2011_2012,,Member screen.
 Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C01,experiment:prom_zonate_leaf_spot_burleson_2021,,Member screen.
 Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C02,experiment:prom_sap_grain_mold_texas_2020,,Member screen.
 Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C02,experiment:prom_sap_head_smut_p5_p6_2021,,Member screen.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C02,experiment:prom_sap_texas_anthracnose_2019,,Representative screen of the cluster.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C02,experiment:prom_sap_texas_anthracnose_2019,,Member screen.
 Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C02,experiment:uganda_downy_mildew_two_location_2016,,Member screen.
 Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C03,experiment:ethiopian_field_anthracnose_multisite,,Member screen.
 Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C03,experiment:ref_aragaw_terefe_eastern_ethiopia_anthracnose_2024,,Member screen.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C03,experiment:ref_girma_ethiopian_head_smut_2019,,Representative screen of the cluster.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C03,experiment:ref_girma_ethiopian_head_smut_2019,,Member screen.
 Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C04,experiment:prom_senegal_seed_quality_2018,,Member screen.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C04,experiment:prom_senegal_seedling_head_smut_p5_2022,,Representative screen of the cluster.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C04,experiment:prom_senegal_seedling_head_smut_p5_2022,,Member screen.
 Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C04,experiment:senegal_seedling_anthracnose,,Member screen.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C05,experiment:prom_four_country_anthracnose_2007_2008_pr,,Representative screen of the cluster.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C05,experiment:prom_four_country_anthracnose_2007_2008_pr,,Member screen.
 Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C05,experiment:prom_weather_anthracnose_texas_2009_paired_crop_regrowth,,Member screen.
 Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C06,experiment:prom_sudan_anthracnose_2020,,Member screen.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C06,experiment:prom_sudan_rust_2025,,Representative screen of the cluster.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C07,experiment:barbosa_sete_lagoas_two_nursery_downy_mildew,,Representative screen of the cluster.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C08,experiment:erpelding_isabela_anthracnose_2007_2008_campaign,,Representative screen of the cluster.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C09,experiment:erpelding_isabela_mali_anthracnose_2004_2005_campaign,,Representative screen of the cluster.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C10,experiment:icrisat_patancheru_grain_mold_2006_2007,,Representative screen of the cluster.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C11,experiment:prom_accession_anthracnose_grain_mold_texas_2010_2015,,Representative screen of the cluster.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C12,experiment:prom_chinese_shared_panel_college_station_2005_2006_screening_program,,Representative screen of the cluster.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C13,experiment:prom_converted_panel_texas_2008_2009,,Representative screen of the cluster.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C14,experiment:prom_ethiopia_anthracnose_2019,,Representative screen of the cluster.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C15,experiment:prom_fusarium_grain_mold_panels_isabela_2006,,Representative screen of the cluster.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C16,experiment:prom_mali_anthracnose_isabela_2003,,Representative screen of the cluster.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C17,experiment:prom_mozambique_anthracnose_isabela_2004,,Representative screen of the cluster.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C18,experiment:prom_zimbabwe_rust_isabela_2011,,Representative screen of the cluster.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C19,experiment:sweet_sorghum_multilocation_anthracnose,,Representative screen of the cluster.
-Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C20,experiment_set:sharma_minicore_anthracnose_2009_2010+sharma_minicore_leaf_blight_2009_2010+sharma_minicore_rust_2010,,Representative screen of the cluster.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C06,experiment:prom_sudan_rust_2025,,Member screen.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C07,experiment:barbosa_sete_lagoas_two_nursery_downy_mildew,,Member screen.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C08,experiment:erpelding_isabela_anthracnose_2007_2008_campaign,,Member screen.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C09,experiment:erpelding_isabela_mali_anthracnose_2004_2005_campaign,,Member screen.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C10,experiment:icrisat_patancheru_grain_mold_2006_2007,,Member screen.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C11,experiment:prom_accession_anthracnose_grain_mold_texas_2010_2015,,Member screen.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C12,experiment:prom_chinese_shared_panel_college_station_2005_2006_screening_program,,Member screen.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C13,experiment:prom_converted_panel_texas_2008_2009,,Member screen.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C14,experiment:prom_ethiopia_anthracnose_2019,,Member screen.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C15,experiment:prom_fusarium_grain_mold_panels_isabela_2006,,Member screen.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C16,experiment:prom_mali_anthracnose_isabela_2003,,Member screen.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C17,experiment:prom_mozambique_anthracnose_isabela_2004,,Member screen.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C18,experiment:prom_zimbabwe_rust_isabela_2011,,Member screen.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C19,experiment:sweet_sorghum_multilocation_anthracnose,,Member screen.
+Cluster membership of independent screens,membership_theta0.5,0.5,,,,,,,,,,,,,,C20,experiment_set:sharma_minicore_anthracnose_2009_2010+sharma_minicore_leaf_blight_2009_2010+sharma_minicore_rust_2010,,Member screen.

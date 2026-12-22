@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the four v23 Atlas figures from the supplied CSV files.
+"""Generate the four Sorghum Atlas figures from the supplied CSV files.
 
 Example
 -------
@@ -168,7 +168,7 @@ def configure_matplotlib() -> None:
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
             "svg.fonttype": "none",
-            "svg.hashsalt": "Matplotlib figure generator for Atlas manuscript v23",
+            "svg.hashsalt": "Matplotlib figure generator for Sorghum Atlas manuscript",
             "savefig.facecolor": "white",
             "savefig.edgecolor": "white",
         }
@@ -176,7 +176,7 @@ def configure_matplotlib() -> None:
 
 
 def box_axes(axis) -> None:
-    """Apply the complete thin graph box used by the main v23 figures."""
+    """Apply the complete thin graph box used by the main figures."""
 
     for spine in axis.spines.values():
         spine.set_visible(True)
@@ -835,7 +835,7 @@ def verify_outputs(output_dir: Path) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Generate current v23 manuscript Figures 1 to 3 and supplementary Figure S1 from four supplied CSV files."
+        description="Generate manuscript Figures 1 to 3 and supplementary Figure S1 from four supplied CSV files."
     )
     parser.add_argument(
         "--data-dir",

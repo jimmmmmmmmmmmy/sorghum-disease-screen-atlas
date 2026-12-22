@@ -57,7 +57,7 @@ TABLES = (
         "Disease overlap expected from the candidate counts in each study",
         "Table_S12a_Disease_Overlap_Distribution.csv",
         "Primary analysis",
-        "Exact results preserving the candidate count for each disease within each study. Rows with the suffix '__earliest_study' repeat the exact test keeping each of the 16 entries shared by two of the five studies only in its earliest study.",
+        "Exact results preserving the candidate count for each disease within each study. Rows with the suffix '_earliest_study' repeat the exact test keeping each of the 16 entries shared by two of the five studies only in its earliest published study.",
     ),
     TableSpec(
         "S13 Reported results",
@@ -228,7 +228,7 @@ def build(tables_dir: Path, output: Path) -> dict[str, object]:
     workbook = Workbook()
     workbook.remove(workbook.active)
     workbook.properties.title = "Sorghum disease-screen supplementary tables"
-    workbook.properties.creator = "James Liu; Louis K. Prom; Ezekiel Ahn"
+    workbook.properties.creator = "James Liu; Louis K. Prom; Lyndel W. Meinhardt; Moon S. Kim; Clint Magill; Insuck Baek; Ezekiel Ahn"
     fixed_time = datetime(2026, 12, 18, 21, 55, 0, tzinfo=timezone.utc).replace(tzinfo=None)
     workbook.properties.created = fixed_time
     workbook.properties.modified = fixed_time

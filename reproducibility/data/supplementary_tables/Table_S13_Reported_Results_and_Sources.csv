@@ -63,9 +63,9 @@ Upper limit of the central 95% permutation interval after excluding the two outc
 Two-sided empirical probability after excluding the two outcome-selected screens,0.0001999800019998,0.0002,probability,Table S10,Two-sided empirical probability with the plus-one correction
 Smallest excess over the permutation median in four sensitivity analyses,5.126253295587454,5.1,percentage points,Table S10,Minimum observed minus permutation median among the four analyses with excess
 Largest excess over the permutation median in four sensitivity analyses,7.076631977294231,7.1,percentage points,Table S10,Maximum observed minus permutation median among the four analyses with excess
-Strongest-response-combination analysis: candidates,106,106,accessions or lines,Table S10,Candidates in the pareto_only analysis
-Strongest-response-combination analysis: candidates identified repeatedly,4,4,accessions or lines,Table S10,Candidates identified repeatedly in the pareto_only analysis
-Strongest-response-combination analysis: two-sided empirical probability,1,1,probability,Table S10,Observed proportion equal to the permutation median
+Strongest-response-combination analysis: candidates,106,106,accessions or lines,Table S10,Candidates in the strongest-response-combination sensitivity analysis
+Strongest-response-combination analysis: candidates identified repeatedly,4,4,accessions or lines,Table S10,Candidates identified repeatedly in the strongest-response-combination sensitivity analysis
+Strongest-response-combination analysis: two-sided empirical probability,1,1.0,probability,Table S10,Observed proportion equal to the permutation median
 Clusters of independent screens at overlap threshold 0.50,20,20,clusters,Table S18,Clusters after combining screens that share at least half of the smaller screen
 Clusters containing more than one independent screen,6,6,clusters,Table S18,Clusters with at least two member screens
 Candidates at the cluster level,84,84,accessions or lines,Table S18,Candidates among those assessed in at least two clusters
@@ -78,12 +78,12 @@ Two-sided empirical probability across clusters,0.0131986801319868,0.013,probabi
 Repeated candidates identified within one cluster only,125,125,accessions or lines,Table S18,Repeated candidates whose qualifying screens fall in one cluster
 Distinct entries across the five studies,540,540,accessions or lines,Table S12a,Complete-case entries after each entry occurring in two studies is kept once
 Entries removed because they occur in two of the five studies,16,16,accessions or lines,Table S12a,Shared entries assigned to the earliest study
-Multidisease classifications with shared entries assigned to the earliest study,112,112,classifications,Table S12a,Observed total after assignment
-Exact expected mean with shared entries assigned to the earliest study,113.0085935790166,113.01,classifications,Table S12a,Exact mean of the summed fixed-margin distribution
-"Lower limit of the central 95% interval, earliest-study assignment",103,103,classifications,Table S12a,2.5th percentile
-"Upper limit of the central 95% interval, earliest-study assignment",123,123,classifications,Table S12a,97.5th percentile
-"Lower-tail probability, earliest-study assignment",0.4605587160354025,0.461,probability,Table S12a,Exact lower-tail probability
-"Upper-tail probability, earliest-study assignment",0.615964560488729,0.616,probability,Table S12a,Exact upper-tail probability
+Multidisease classifications with shared entries assigned to the earliest published study,110,110,classifications,Table S12a,Observed total after assignment
+Exact expected mean with shared entries assigned to the earliest published study,111.29533099926281,111.30,classifications,Table S12a,Exact mean of the summed fixed-margin distribution
+"Lower limit of the central 95% interval, earliest-published-study assignment",101,101,classifications,Table S12a,2.5th percentile
+"Upper limit of the central 95% interval, earliest-published-study assignment",121,121,classifications,Table S12a,97.5th percentile
+"Lower-tail probability, earliest-published-study assignment",0.4381398780915583,0.438,probability,Table S12a,Exact lower-tail probability
+"Upper-tail probability, earliest-published-study assignment",0.637766451632258,0.638,probability,Table S12a,Exact upper-tail probability
 Smallest lower-tail probability across the four Puerto Rico cutoffs,0.2492902684404057,0.25,probability,Table S12,Minimum of the exact lower-tail probabilities
 Largest lower-tail probability across the four Puerto Rico cutoffs,0.5401614321764678,0.54,probability,Table S12,Maximum of the exact lower-tail probabilities
 Smallest upper-tail probability across the four Puerto Rico cutoffs,0.5372078142877608,0.54,probability,Table S12,Minimum of the exact upper-tail probabilities

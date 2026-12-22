@@ -38,7 +38,7 @@ def execute_notebook(
 
     with tempfile.TemporaryDirectory(prefix="atlas_kernel_") as temporary:
         temporary_path = Path(temporary)
-        kernel_name = "atlas-v23"
+        kernel_name = "sorghum-atlas"
         kernel_directory = temporary_path / "kernels" / kernel_name
         kernel_directory.mkdir(parents=True)
         (kernel_directory / "kernel.json").write_text(
@@ -51,7 +51,7 @@ def execute_notebook(
                         "-f",
                         "{connection_file}",
                     ],
-                    "display_name": "Python 3 (Atlas v23)",
+                    "display_name": "Python 3 (Sorghum Atlas)",
                     "language": "python",
                 }
             ),
@@ -363,8 +363,8 @@ def run_sensitivity_analyses(repo_root: Path, output_dir: Path) -> None:
 
     exclusion_rows = []
     for label, predicate in (
-        ("exclude_outcome_selected_narrow", exclude_narrow),
-        ("exclude_outcome_selected_broad", exclude_broad),
+        ("excluding_outcome_selected_screens_narrow", exclude_narrow),
+        ("excluding_outcome_selected_screens_broad", exclude_broad),
     ):
         excluded = [s for s in screens if predicate(s)]
         row = run_analysis(design[~design["evidence_set_id"].isin(excluded)].copy(), label)
@@ -399,7 +399,7 @@ def run_sensitivity_analyses(repo_root: Path, output_dir: Path) -> None:
             .max()
             .rename(columns={"cluster": "evidence_set_id"})
         )
-        row_or = run_analysis(collapsed, f"cluster_collapse_theta_{theta:.2f}")
+        row_or = run_analysis(collapsed, f"cluster_collapse_theta{theta:.2f}")
         row_or["overlap_threshold"] = theta
         row_or["clusters"] = len(clusters)
         row_or["multi_screen_clusters"] = sum(len(c) > 1 for c in clusters)
