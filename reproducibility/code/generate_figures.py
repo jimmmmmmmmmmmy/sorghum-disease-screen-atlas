@@ -273,8 +273,13 @@ def generate_figure_1(rows: list[dict[str, str]], output_dir: Path) -> None:
     expected_lineage = [149, 76, 82, 70, 34, 1154, 612, 171]
     require(lineage_counts == expected_lineage, f"Unexpected Figure 1 panel C values: {lineage_counts}")
 
-    figure = plt.figure(figsize=(7.0, 7.7), facecolor="white")
-    grid = figure.add_gridspec(2, 2, height_ratios=[1.18, 1.82], width_ratios=[0.84, 1.36])
+    figure = plt.figure(figsize=(7.0, 5037 / 600), facecolor="white")
+    grid = figure.add_gridspec(
+        2,
+        2,
+        height_ratios=[1.16, 1.84],
+        width_ratios=[0.96, 1.24],
+    )
     left = figure.add_subplot(grid[0, 0])
     right = figure.add_subplot(grid[0, 1])
     flow = figure.add_subplot(grid[1, :])
@@ -284,32 +289,28 @@ def generate_figure_1(rows: list[dict[str, str]], output_dir: Path) -> None:
         "Sources requiring additional data or documentation",
         "Contextual or nonquantitative sources",
     ]
-    labels = [
-        "Sources\ncontributing\nquantitative\ndisease data",
-        "Data or\ndocumentation\nincomplete",
-        "Contextual or\nnonquantitative\nsources",
+    display_labels = [
+        "Quantitative disease\ndata",
+        "Additional data or\ndocumentation needed",
+        "Contextual or\nnonquantitative",
     ]
     counts = [selection[label] for label in categories]
-    bars = left.barh(np.arange(3), counts, color=[BLUE, GOLD, GRAY], height=0.58)
-    left.set_yticks([])
+    positions = np.arange(len(categories))
+    bars = left.barh(positions, counts, color=[BLUE, GOLD, GRAY], height=0.58)
+    left.set_yticks(positions, display_labels)
     left.invert_yaxis()
-    left.set_xlim(0, 142)
-    left.set_xticks([0, 40, 80, 120])
+    left.set_xlim(0, 86)
+    left.set_xticks([0, 20, 40, 60, 80])
     left.set_xlabel("Sources (n)")
-    left.set_title("Sources reviewed (n = 149)", loc="left", fontweight="bold")
-    add_panel_label(left, "A")
+    left.set_title("Disposition of reviewed sources (n = 149)", loc="left", fontweight="bold", pad=5)
+    add_panel_label(left, "A", x=-0.22, y=1.13)
     box_axes(left)
-    left.grid(axis="x", color="#DDDDDD", linewidth=0.6)
+    left.grid(axis="x", color=GRID, linewidth=0.6)
     left.set_axisbelow(True)
-    for bar, count, label, text_color in zip(
-        bars,
-        counts,
-        labels,
-        ["white", INK, "white"],
-        strict=True,
-    ):
+    left.tick_params(axis="y", pad=4, labelsize=8.6)
+    for bar, count, text_color in zip(bars, counts, ["white", INK, "white"], strict=True):
         left.text(
-            count - 3,
+            count - 2.2,
             bar.get_y() + bar.get_height() / 2,
             str(count),
             ha="right",
@@ -317,18 +318,11 @@ def generate_figure_1(rows: list[dict[str, str]], output_dir: Path) -> None:
             fontweight="bold",
             color=text_color,
         )
-        left.text(
-            count + 3,
-            bar.get_y() + bar.get_height() / 2,
-            label,
-            ha="left",
-            va="center",
-            fontsize=8.4,
-        )
 
     coverage_display = {
-        "Grain mold and seed quality": "Grain mold or seed quality",
-        "Multiple diseases reported as a composite": "Multiple diseases\n(composite)",
+        "Grain mold and seed quality": "Grain mold or\nseed quality",
+        "Other foliar diseases": "Other foliar\ndiseases",
+        "Multiple diseases reported as a composite": "Composite\nmultidisease",
     }
     display = [coverage_display.get(label, label) for label in coverage_labels]
     positions = np.arange(len(coverage_rows))
@@ -336,12 +330,14 @@ def generate_figure_1(rows: list[dict[str, str]], output_dir: Path) -> None:
     right.set_yticks(positions, display)
     right.invert_yaxis()
     right.set_xlim(0, 43)
+    right.set_xticks([0, 10, 20, 30, 40])
     right.set_xlabel("Datasets (n)")
-    right.set_title("Quantitative datasets by disease", loc="left", fontweight="bold")
-    add_panel_label(right, "B")
+    right.set_title("Quantitative datasets by disease", loc="left", fontweight="bold", pad=5)
+    add_panel_label(right, "B", x=-0.18, y=1.13)
     box_axes(right)
-    right.grid(axis="x", color="#DDDDDD", linewidth=0.6)
+    right.grid(axis="x", color=GRID, linewidth=0.6)
     right.set_axisbelow(True)
+    right.tick_params(axis="y", pad=3, labelsize=8.3)
     for bar, count in zip(bars, coverage_counts, strict=True):
         right.text(
             count + 0.6,
@@ -360,7 +356,7 @@ def generate_figure_1(rows: list[dict[str, str]], output_dir: Path) -> None:
         fontweight="bold",
         pad=2,
     )
-    add_panel_label(flow, "C", x=-0.08)
+    add_panel_label(flow, "C", x=-0.08, y=1.08)
     lineage_display = [
         "Sources reviewed",
         "Datasets with quantitative disease responses",
@@ -372,8 +368,8 @@ def generate_figure_1(rows: list[dict[str, str]], output_dir: Path) -> None:
         "Candidates identified in at least two disease screens",
     ]
     ys = np.linspace(0.87, 0.08, len(lineage_counts))
-    box_x = 0.11
-    box_width = 0.78
+    box_x = 0.09
+    box_width = 0.82
     box_height = 0.09
     for index, ((count, label), y_position) in enumerate(
         zip(zip(lineage_counts, lineage_display, strict=True), ys, strict=True)
@@ -389,14 +385,14 @@ def generate_figure_1(rows: list[dict[str, str]], output_dir: Path) -> None:
         )
         flow.add_patch(patch)
         flow.text(
-            box_x + 0.095,
+            box_x + 0.105,
             y_position,
             f"{count:,}",
             ha="center",
             va="center",
             fontweight="bold",
         )
-        flow.text(box_x + 0.205, y_position, label, ha="left", va="center")
+        flow.text(box_x + 0.235, y_position, label, ha="left", va="center", fontsize=8.8)
         if index < len(lineage_counts) - 1:
             next_y = ys[index + 1]
             flow.annotate(
@@ -406,7 +402,7 @@ def generate_figure_1(rows: list[dict[str, str]], output_dir: Path) -> None:
                 arrowprops={"arrowstyle": "-|>", "color": "#4B5563", "lw": 0.9, "mutation_scale": 8},
             )
 
-    figure.subplots_adjust(left=0.12, right=0.985, top=0.94, bottom=0.035, hspace=0.34, wspace=0.78)
+    figure.subplots_adjust(left=0.205, right=0.985, top=0.94, bottom=0.035, hspace=0.35, wspace=0.60)
     save_main_figure(figure, output_dir, "1", "Sorghum disease screens and repeatedly identified candidates")
 
 
@@ -465,29 +461,30 @@ def generate_figure_2(rows: list[dict[str, str]], output_dir: Path) -> None:
     right.scatter([median], [0], marker="D", s=38, color=BLUE, edgecolor=INK, linewidth=0.55, zorder=3)
     right.scatter([observed], [0], marker="o", s=110, color=ORANGE, edgecolor=INK, linewidth=0.65, zorder=4)
     right.text(
-        (lower + upper) / 2,
-        -0.27,
-        f"Central 95% permutation interval\n{lower:.1f} to {upper:.1f}%",
+        median,
+        0.205,
+        f"Permutation\nmedian {median:.1f}%",
         ha="center",
-        va="top",
+        va="bottom",
+        fontsize=8.7,
     )
-    right.annotate(
+    right.text(
+        observed,
+        0.205,
         f"Observed\n{observed:.1f}%",
-        (observed, 0),
-        xytext=(0, 18),
-        textcoords="offset points",
         ha="center",
         va="bottom",
         fontweight="bold",
     )
-    right.annotate(
-        f"Permutation median\n{median:.1f}%",
-        (median, 0),
-        xytext=(0, 15),
-        textcoords="offset points",
+    right.text(
+        (lower + upper) / 2,
+        -0.285,
+        f"Central 95% interval\n{lower:.1f} to {upper:.1f}%",
         ha="center",
-        va="bottom",
+        va="top",
+        fontsize=8.7,
     )
+
     right.set_xlim(15, 32)
     right.set_xticks([15, 20, 25, 30])
     right.set_ylim(-0.72, 0.68)
@@ -813,7 +810,7 @@ def generate_figure_s1(rows: list[dict[str, str]], output_dir: Path) -> None:
 
 def verify_outputs(output_dir: Path) -> None:
     expected_pixels = {
-        "Figure_1.tif": (4200, 4620),
+        "Figure_1.tif": (4200, 5037),
         "Figure_2.tif": (4200, 2550),
         "Figure_3.tif": (4200, 2550),
         "Figure_S1_600dpi.png": (3900, 2280),

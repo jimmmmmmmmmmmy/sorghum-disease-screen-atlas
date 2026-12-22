@@ -402,7 +402,7 @@ def validate(
             failures.append("Result-file checksums or manifest are absent")
 
         figure_expectations = {
-            "Figure_1.tif": (4200, 4620),
+            "Figure_1.tif": (4200, 5037),
             "Figure_2.tif": (4200, 2550),
             "Figure_3.tif": (4200, 2550),
         }

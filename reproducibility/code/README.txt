@@ -22,6 +22,9 @@ The remaining Python files have distinct roles:
   validate_release.py              Checks recalculated results and repository files.
   build_recurrent_registry.py      Rebuilds the table of 171 repeatedly identified candidates.
   generate_figures.py              Rebuilds Figures 1 to 3 and Figure S1.
+  generate_figures_submission_layout.py
+                                   Draws the submitted Figure 1 layout on the earlier, shorter canvas.
+  generate_figure_2_submission.py  Redraws Figure 2 with the submitted panel B annotations.
   build_supplementary_workbook.py  Rebuilds the supplementary workbook.
 
 RUN THE ANALYSES
@@ -81,6 +84,11 @@ To regenerate the manuscript figures from the supplied figure data:
    python generate_figures.py \
        --data-dir ../data/figure_source_data \
        --output-dir /path/to/regenerated_figures
+
+Figures 1 to 3 and Figure S1 in this repository are the submitted files.
+Figure 1 was finished in Adobe Illustrator; the vector files for submitted
+Figures 1 and 2 are in ../figure_layout_sources. Regenerated figures can
+differ slightly from the submitted files depending on fonts and versions.
 
 Figure generation uses installed Arial regular and bold faces. Plot text is
 Arial 9 pt, and panel letters are Arial 14 pt bold, matching the manuscript.
