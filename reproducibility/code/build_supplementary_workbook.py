@@ -283,8 +283,8 @@ def build(tables_dir: Path, output: Path) -> dict[str, object]:
         raise ValueError(
             "Table S17 must contain 78 same-disease and 93 different-disease candidates"
         )
-    if check["S18 Screen clusters"].max_row != 64:
-        raise ValueError("Table S18 must contain 63 rows")
+    if check["S18 Screen clusters"].max_row != 38:
+        raise ValueError("Table S18 must contain 37 rows")
     check.close()
 
     return {

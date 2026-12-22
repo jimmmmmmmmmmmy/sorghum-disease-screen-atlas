@@ -22,9 +22,6 @@ The remaining Python files have distinct roles:
   validate_release.py              Checks recalculated results and repository files.
   build_recurrent_registry.py      Rebuilds the table of 171 repeatedly identified candidates.
   generate_figures.py              Rebuilds Figures 1 to 3 and Figure S1.
-  generate_figures_submission_layout.py
-                                   Draws the submitted Figure 1 layout on the earlier, shorter canvas.
-  generate_figure_2_submission.py  Redraws Figure 2 with the submitted panel B annotations.
   build_supplementary_workbook.py  Rebuilds the supplementary workbook.
 
 RUN THE ANALYSES

@@ -448,7 +448,7 @@ def validate(
                 "worksheets": 20,
                 "table_s12a_rows": 12,
                 "table_s17_rows": 171,
-                "table_s18_rows": 63,
+                "table_s18_rows": 37,
             }:
                 failures.append(f"Supplementary workbook counts changed: {workbook_checks}")
             workbook.close()

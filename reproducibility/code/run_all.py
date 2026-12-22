@@ -445,19 +445,9 @@ def run_sensitivity_analyses(repo_root: Path, output_dir: Path) -> None:
                 ]
             ).to_csv(output_dir / "cluster_membership_theta0.50.csv", index=False)
 
-            for idx, comp in enumerate(clusters):
-                if len(comp) == len(screens):
-                    continue
-                row_loco = run_analysis(
-                    design[~design["evidence_set_id"].isin(comp)].copy(),
-                    f"leave_out_C{idx + 1:02d}",
-                )
-                row_loco["dropped_screens"] = len(comp)
-                loco_rows.append(row_loco)
 
     pd.DataFrame(cluster_rows).to_csv(output_dir / "cluster_collapse_permutation.csv", index=False)
     pd.DataFrame(split_rows).to_csv(output_dir / "within_vs_cross_cluster_split.csv", index=False)
-    pd.DataFrame(loco_rows).to_csv(output_dir / "leave_one_cluster_out_theta0.50.csv", index=False)
 
 
 
