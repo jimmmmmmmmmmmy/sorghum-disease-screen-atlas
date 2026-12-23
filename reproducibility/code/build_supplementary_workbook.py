@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Tables S1–S18 workbook from the supplied CSV files."""
+"""Build the Tables S1 to S17 workbook from the supplied CSV files."""
 
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ TABLES = (
         "Frequency of candidate identification across independent screens",
         "Table_S10_Repeated_Identification_Results.csv",
         "Primary analysis",
-        "Observed and permutation results for repeated identification, including exclusions of screens whose candidates came only from outcome-selected subsets (10,000 permutations, seed 20260714). P = 0.0002 is the minimum attainable. Blank cells indicate quantities not calculated for sensitivity or screen-count rows. The check limited to candidates with favorable classifications for multiple diseases had no candidate assessed in two screens and was not tested.",
+        "Observed and permutation results for repeated identification, including the exclusion of five outcome-selected or follow-up screens and the analysis combining screens that share germplasm into clusters (10,000 permutations, seed 20260714). P = 0.0002 is the minimum attainable. Blank cells indicate quantities not calculated for sensitivity or screen-count rows. The check limited to candidates with favorable classifications for multiple diseases had no candidate assessed in two screens and was not tested.",
     ),
     TableSpec("S11 Study questions", "Numerical results for the two study questions", "Table_S11_Study_Question_Results.csv", "Results summary", "Study-specific disease overlap and repeated candidate identification."),
     TableSpec(
@@ -57,7 +57,7 @@ TABLES = (
         "Disease overlap expected from the candidate counts in each study",
         "Table_S12a_Disease_Overlap_Distribution.csv",
         "Primary analysis",
-        "Exact results preserving the candidate count for each disease within each study. Rows with the suffix '_earliest_study' repeat the exact test keeping each of the 16 entries shared by two of the five studies only in its earliest published study.",
+        "Exact results preserving the candidate count for each disease within each study. The row with the suffix '_earliest_study' repeats the exact test across the five studies keeping each of the 16 shared accessions only in its earliest published study.",
     ),
     TableSpec(
         "S13 Reported results",
@@ -70,13 +70,6 @@ TABLES = (
     TableSpec("S15 Source review", "Sources found through one round of citation tracing", "Table_S15_Citation_Tracing_Sources.csv", "Literature review", "Availability, relevance, source relationships, and rights information."),
     TableSpec("S16 Identifier searches", "Identifier searches for references without recoverable titles", "Table_S16_Unresolved_References.csv", "Literature review", "Citation strings and identifier searches recorded on 14 July 2026."),
     TableSpec("S17 Repeated candidates", "Accessions or lines identified in at least two independent screens", "Table_S17_Repeated_Candidates.csv", "Summary of repeatedly identified candidates", "The 171 candidates, diseases, qualifying screens, and source citations."),
-    TableSpec(
-        "S18 Screen clusters",
-        "Screen clusters and permutation results allowing for shared germplasm",
-        "Table_S18_Screen_Clusters.csv",
-        "Sensitivity analysis",
-        "Screens sharing at least a stated fraction of the accessions or lines of the smaller screen were combined into clusters (overlap thresholds 0.25, 0.50, and 0.75; 0.50 is reported in the main text). Components: permutation results after combining screens into clusters (10,000 permutations, seed 20260714) and cluster membership of the 34 independent screens at the 0.50 threshold.",
-    ),
 )
 
 
@@ -271,8 +264,8 @@ def build(tables_dir: Path, output: Path) -> dict[str, object]:
     expected_sheets = ["README", *(spec.sheet for spec in TABLES)]
     if check.sheetnames != expected_sheets:
         raise ValueError("Worksheet order changed after saving")
-    if check["S12a Disease overlap"].max_row != 13:
-        raise ValueError("Table S12a must contain twelve results")
+    if check["S12a Disease overlap"].max_row != 8:
+        raise ValueError("Table S12a must contain seven results")
     registry = check["S17 Repeated candidates"]
     if registry.max_row != 172:
         raise ValueError("Table S17 must contain 171 candidates")
@@ -283,16 +276,14 @@ def build(tables_dir: Path, output: Path) -> dict[str, object]:
         raise ValueError(
             "Table S17 must contain 78 same-disease and 93 different-disease candidates"
         )
-    if check["S18 Screen clusters"].max_row != 38:
-        raise ValueError("Table S18 must contain 37 rows")
     check.close()
 
     return {
         "validation": "PASS",
         "output": str(output),
         "sha256": sha256(output),
-        "worksheets": 20,
-        "supplementary_tables": 19,
+        "worksheets": 19,
+        "supplementary_tables": 18,
         "repeated_candidates": 171,
         "same_disease": 78,
         "different_diseases_only": 93,

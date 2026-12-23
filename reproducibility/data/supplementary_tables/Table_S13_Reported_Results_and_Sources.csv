@@ -54,28 +54,19 @@ Observations included in quantitative summaries,47637.0,47637,observations,Table
 Descriptive observations and model statistics,487.0,487,observations,Table S7,"Sum of control measurements, other descriptive observations, severity ranges, contrast P values, and model statistics"
 Categorical disease-response observations,44100.0,44100,observations,Table S7,Count of categorical disease-response observations in the included studies
 Numerical disease-response observations,39106.0,39106,observations,Table S7,Count of numerical disease-response observations in the included studies
-Candidates after excluding the two outcome-selected screens,612.0,612,accessions or lines,Table S10,Candidates among those assessed in at least two retained screens
-Candidates identified repeatedly after excluding the two outcome-selected screens,171.0,171,accessions or lines,Table S10,Candidates identified in at least two retained screens
-Observed proportion identified repeatedly after excluding the two outcome-selected screens,0.2794117647058824,27.9%,proportion,Table S10,Repeated divided by candidates
-Permutation median after excluding the two outcome-selected screens,0.2147239263803681,21.5%,proportion,Table S10,Median of the permutation distribution
-Lower limit of the central 95% permutation interval after excluding the two outcome-selected screens,0.1915219279201042,19.2%,proportion,Table S10,2.5th percentile of the permutation distribution
-Upper limit of the central 95% permutation interval after excluding the two outcome-selected screens,0.2380952380952381,23.8%,proportion,Table S10,97.5th percentile of the permutation distribution
-Two-sided empirical probability after excluding the two outcome-selected screens,0.0001999800019998,0.0002,probability,Table S10,Two-sided empirical probability with the plus-one correction
-Smallest excess over the permutation median in four sensitivity analyses,5.126253295587454,5.1,percentage points,Table S10,Minimum observed minus permutation median among the four analyses with excess
-Largest excess over the permutation median in four sensitivity analyses,7.076631977294231,7.1,percentage points,Table S10,Maximum observed minus permutation median among the four analyses with excess
 Strongest-response-combination analysis: candidates,106.0,106,accessions or lines,Table S10,Candidates in the strongest-response-combination sensitivity analysis
 Strongest-response-combination analysis: candidates identified repeatedly,4.0,4,accessions or lines,Table S10,Candidates identified repeatedly in the strongest-response-combination sensitivity analysis
 Strongest-response-combination analysis: two-sided empirical probability,1.0,1.0,probability,Table S10,Observed proportion equal to the permutation median
-Clusters of independent screens at overlap threshold 0.50,20.0,20,clusters,Table S18,Clusters after combining screens that share at least half of the smaller screen
-Clusters containing more than one independent screen,6.0,6,clusters,Table S18,Clusters with at least two member screens
-Candidates at the cluster level,84.0,84,accessions or lines,Table S18,Candidates among those assessed in at least two clusters
-Candidates identified repeatedly across clusters,46.0,46,accessions or lines,Table S18,Candidates identified in at least two clusters
-Observed proportion identified repeatedly across clusters,0.5476190476190477,54.8%,proportion,Table S18,Repeated divided by candidates
-Permutation median across clusters,0.4270248127340824,42.7%,proportion,Table S18,Median of the permutation distribution
-Lower limit of the central 95% interval across clusters,0.3333333333333333,33.3%,proportion,Table S18,2.5th percentile of the permutation distribution
-Upper limit of the central 95% interval across clusters,0.5227272727272727,52.3%,proportion,Table S18,97.5th percentile of the permutation distribution
-Two-sided empirical probability across clusters,0.0131986801319868,0.013,probability,Table S18,Two-sided empirical probability with the plus-one correction
-Repeated candidates identified within one cluster only,125.0,125,accessions or lines,Table S18,Repeated candidates whose qualifying screens fall in one cluster
+Clusters of independent screens at overlap threshold 0.50,20.0,20,clusters,Table S10,Clusters after combining screens that share at least half of the smaller screen
+Clusters containing more than one independent screen,6.0,6,clusters,Table S10,Clusters with at least two member screens
+Candidates at the cluster level,84.0,84,accessions or lines,Table S10,Candidates among those assessed in at least two clusters
+Candidates identified repeatedly across clusters,46.0,46,accessions or lines,Table S10,Candidates identified in at least two clusters
+Observed proportion identified repeatedly across clusters,0.5476190476190477,54.8%,proportion,Table S10,Repeated divided by candidates
+Permutation median across clusters,0.4270248127340824,42.7%,proportion,Table S10,Median of the permutation distribution
+Lower limit of the central 95% interval across clusters,0.3333333333333333,33.3%,proportion,Table S10,2.5th percentile of the permutation distribution
+Upper limit of the central 95% interval across clusters,0.5227272727272727,52.3%,proportion,Table S10,97.5th percentile of the permutation distribution
+Two-sided empirical probability across clusters,0.0131986801319868,0.013,probability,Table S10,Two-sided empirical probability with the plus-one correction
+Repeated candidates identified within one cluster only,125.0,125,accessions or lines,Table S10,Repeated candidates whose qualifying screens fall in one cluster
 Distinct entries across the five studies,540.0,540,accessions or lines,Table S12a,Complete-case entries after each entry occurring in two studies is kept once
 Entries removed because they occur in two of the five studies,16.0,16,accessions or lines,Table S12a,Shared entries assigned to the earliest study
 Multidisease classifications with shared entries assigned to the earliest published study,110.0,110,classifications,Table S12a,Observed total after assignment
@@ -84,10 +75,6 @@ Exact expected mean with shared entries assigned to the earliest published study
 "Upper limit of the central 95% interval, earliest-published-study assignment",121.0,121,classifications,Table S12a,97.5th percentile
 "Lower-tail probability, earliest-published-study assignment",0.4381398780915583,0.438,probability,Table S12a,Exact lower-tail probability
 "Upper-tail probability, earliest-published-study assignment",0.637766451632258,0.638,probability,Table S12a,Exact upper-tail probability
-Smallest lower-tail probability across the four Puerto Rico cutoffs,0.2492902684404057,0.249,probability,Table S12,Minimum of the exact lower-tail probabilities
-Largest lower-tail probability across the four Puerto Rico cutoffs,0.5401614321764678,0.540,probability,Table S12,Maximum of the exact lower-tail probabilities
-Smallest upper-tail probability across the four Puerto Rico cutoffs,0.5372078142877608,0.537,probability,Table S12,Minimum of the exact upper-tail probabilities
-Largest upper-tail probability across the four Puerto Rico cutoffs,0.8095231661610796,0.810,probability,Table S12,Maximum of the exact upper-tail probabilities
 Five-screen historical-retesting exclusion: observed candidates,608.0,608,accessions or lines,Table S10,Row excluding_outcome_selected_screens_broad (29 retained independent screens)
 Five-screen historical-retesting exclusion: repeatedly identified candidates,170.0,170,accessions or lines,Table S10,Row excluding_outcome_selected_screens_broad (29 retained independent screens)
 Five-screen historical-retesting exclusion: observed repeated proportion,0.27960526315789475,28.0%,proportion,Table S10,170 / 608 = 0.279605

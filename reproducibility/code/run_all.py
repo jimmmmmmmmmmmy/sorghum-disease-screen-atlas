@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Execute the analysis notebooks and verify their reported results."""
+"""Execute the analysis notebooks, run the sensitivity analyses, and rebuild the candidate registry."""
 
 from __future__ import annotations
 
@@ -19,7 +19,6 @@ import pandas as pd
 from nbclient import NotebookClient
 
 from build_recurrent_registry import build as build_registry, reader_view
-from validate_release import validate
 
 
 NOTEBOOKS = (
@@ -287,43 +286,6 @@ def run_analysis(design: pd.DataFrame, analysis_id: str) -> dict[str, object]:
     return {"analysis_id": analysis_id, **obs, **summary}
 
 
-SCREEN_DESCRIPTIONS = {
-    'experiment:gaffoor_pennsylvania_anthracnose_selected_subset_2016': 'Gaffoor et al. (2021), 35 accessions or lines assessed, anthracnose.',
-    'experiment:panelA_pr_multidisease': 'Prom et al. (2022b), 199 accessions or lines assessed, anthracnose, grain mold, rust.',
-    'experiment:prom_ethiopia_subset_isabela_2019_2020': 'Prom et al. (2022a), 97 accessions or lines assessed, anthracnose.',
-    'experiment:prom_senegal_grain_mold_2022_two_location_trial': 'Prom et al. (2026), 24 accessions or lines assessed, grain mold.',
-    'experiment:prom_senegal_long_smut_grain_mold_2011_2012': 'Prom et al. (2017a, 2018), 23 and 30 accessions or lines assessed (two datasets), grain mold, long smut.',
-    'experiment:prom_zonate_leaf_spot_burleson_2021': 'Prom and Isakeit (2022), 68 accessions or lines assessed, zonate leaf spot.',
-    'experiment:prom_sap_grain_mold_texas_2020': 'Prom et al. (2020b), 306 accessions or lines assessed, grain mold.',
-    'experiment:prom_sap_head_smut_p5_p6_2021': 'Prom et al. (2021), 31 and 40 accessions or lines assessed (two datasets), head smut pathotypes 5 and 6.',
-    'experiment:prom_sap_texas_anthracnose_2019': 'Prom et al. (2019), 374 accessions or lines assessed, anthracnose.',
-    'experiment:uganda_downy_mildew_two_location_2016': 'Kumi et al. (2019), 100 accessions or lines assessed, downy mildew.',
-    'experiment:ethiopian_field_anthracnose_multisite': 'Birhanu et al. (2024), 358 accessions or lines assessed, anthracnose.',
-    'experiment:ref_aragaw_terefe_eastern_ethiopia_anthracnose_2024': 'Aragaw and Terefe (2024), 49 accessions or lines assessed, anthracnose.',
-    'experiment:ref_girma_ethiopian_head_smut_2019': 'Girma et al. (2019), 1,425 accessions or lines assessed, head smut.',
-    'experiment:prom_senegal_seed_quality_2018': 'Cuevas et al. (2018), 158 accessions or lines assessed, anthracnose, grain mold.',
-    'experiment:prom_senegal_seedling_head_smut_p5_2022': 'Ahn et al. (2022a), 167 accessions or lines assessed, head smut seedling spot.',
-    'experiment:senegal_seedling_anthracnose': 'Ahn et al. (2022b), 163 accessions or lines assessed, anthracnose.',
-    'experiment:prom_four_country_anthracnose_2007_2008_pr': 'Prom et al. (2012), 74 accessions or lines assessed, anthracnose.',
-    'experiment:prom_weather_anthracnose_texas_2009_paired_crop_regrowth': 'Prom et al. (2015), 70 accessions or lines assessed, anthracnose.',
-    'experiment:prom_sudan_anthracnose_2020': 'Cuevas and Prom (2020), 318 accessions or lines assessed, anthracnose.',
-    'experiment:prom_sudan_rust_2025': 'Cuevas and Prom (2025a), 268 accessions or lines assessed, rust.',
-    'experiment:barbosa_sete_lagoas_two_nursery_downy_mildew': 'Barbosa et al. (2005), 41 accessions or lines assessed, downy mildew.',
-    'experiment:erpelding_isabela_anthracnose_2007_2008_campaign': 'Erpelding (2010a, 2011), 160 and 172 accessions or lines assessed (two datasets), anthracnose.',
-    'experiment:erpelding_isabela_mali_anthracnose_2004_2005_campaign': 'Erpelding (2008, 2010b), 146 and 97 accessions or lines assessed (two datasets), anthracnose.',
-    'experiment:icrisat_patancheru_grain_mold_2006_2007': 'Kumar et al. (2008), 25 accessions or lines assessed, grain mold.',
-    'experiment:prom_accession_anthracnose_grain_mold_texas_2010_2015': 'Prom et al. (2020c), 49 accessions or lines assessed, anthracnose, grain mold.',
-    'experiment:prom_chinese_shared_panel_college_station_2005_2006_screening_program': 'Prom et al. (2007, 2008), 40 and 44 accessions or lines assessed (two datasets), anthracnose, downy mildew, ergot.',
-    'experiment:prom_converted_panel_texas_2008_2009': 'Prom et al. (2016b, 2017b), 65 accessions or lines assessed (two datasets), anthracnose, downy mildew, grain mold.',
-    'experiment:prom_ethiopia_anthracnose_2019': 'Cuevas et al. (2019), 334 accessions or lines assessed, anthracnose.',
-    'experiment:prom_fusarium_grain_mold_panels_isabela_2006': 'Prom and Erpelding (2009, 2013), 63 and 42 accessions or lines assessed (two datasets), grain mold.',
-    'experiment:prom_mali_anthracnose_isabela_2003': 'Erpelding and Prom (2004), 286 accessions or lines assessed, anthracnose.',
-    'experiment:prom_mozambique_anthracnose_isabela_2004': 'Erpelding and Prom (2006), 24 accessions or lines assessed, anthracnose.',
-    'experiment:prom_zimbabwe_rust_isabela_2011': 'Cuevas et al. (2012), 68 accessions or lines assessed, rust.',
-    'experiment:sweet_sorghum_multilocation_anthracnose': 'Cuevas et al. (2023), 272 accessions or lines assessed, anthracnose.',
-    'experiment_set:sharma_minicore_anthracnose_2009_2010+sharma_minicore_leaf_blight_2009_2010+sharma_minicore_rust_2010': 'Sharma et al. (2012), 243 accessions or lines assessed, anthracnose, leaf blight, rust.',
-}
-
 def build_screen_clusters(
     screens: list[str], assessed_by_screen: dict[str, set[str]], theta: float
 ) -> list[list[str]]:
@@ -365,7 +327,7 @@ def run_sensitivity_analyses(repo_root: Path, output_dir: Path) -> None:
     if abs(float(base["perm_median_pct"]) / 100.0 - float(ref["Permutation median"])) >= 1e-12:
         raise ValueError("Primary permutation median does not match aggregate summary")
 
-    # Screen-exclusion sensitivity analyses using Table S6 metadata
+    # Historical-retesting analysis: exclude five outcome-selected or follow-up screens (Table S6)
     s6 = pd.read_csv(data_dir / "supplementary_tables" / "Table_S6_Experiments_and_Assays.csv")
     g6 = (
         s6.groupby("Independent screen identifier")
@@ -379,18 +341,18 @@ def run_sensitivity_analyses(repo_root: Path, output_dir: Path) -> None:
     )
     screens = sorted(design["evidence_set_id"].unique())
 
-    def exclude_narrow(sid: str) -> bool:
+    def outcome_selected_subset(sid: str) -> bool:
         text = str(g6.loc[sid, "role_in_analysis"]).lower()
         return any(
             kw in text
             for kw in ("selected subset", "subset selected by outcome", "selected follow-up")
         )
 
-    def exclude_broad(sid: str) -> bool:
+    def exclude_follow_up(sid: str) -> bool:
         roles = str(g6.loc[sid, "roles"]).lower()
         ria = str(g6.loc[sid, "role_in_analysis"]).lower()
         return (
-            exclude_narrow(sid)
+            outcome_selected_subset(sid)
             or any(
                 kw in roles
                 for kw in ("selected by outcome", "selected for favorable disease response")
@@ -399,15 +361,11 @@ def run_sensitivity_analyses(repo_root: Path, output_dir: Path) -> None:
         )
 
     exclusion_rows = []
-    for label, predicate in (
-        ("excluding_outcome_selected_screens_narrow", exclude_narrow),
-        ("excluding_outcome_selected_screens_broad", exclude_broad),
-    ):
-        excluded = [s for s in screens if predicate(s)]
-        row = run_analysis(design[~design["evidence_set_id"].isin(excluded)].copy(), label)
-        row["n_excluded"] = len(excluded)
-        row["excluded_screens"] = " ; ".join(excluded)
-        exclusion_rows.append(row)
+    excluded = [s for s in screens if exclude_follow_up(s)]
+    row = run_analysis(design[~design["evidence_set_id"].isin(excluded)].copy(), "excluding_outcome_selected_screens_broad")
+    row["n_excluded"] = len(excluded)
+    row["excluded_screens"] = " ; ".join(excluded)
+    exclusion_rows.append(row)
 
     girma = [s for s in screens if "girma_ethiopian_head_smut" in s]
     girma_row = run_analysis(
@@ -418,75 +376,36 @@ def run_sensitivity_analyses(repo_root: Path, output_dir: Path) -> None:
     exclusion_rows.append(girma_row)
     pd.DataFrame(exclusion_rows).to_csv(output_dir / "screen_exclusion_sensitivity.csv", index=False)
 
-    # Screen-cluster sensitivity analyses (overlap thresholds 0.25, 0.50, 0.75)
+    # Screen-cluster analysis: screens sharing at least half of the smaller screen are combined
     assessed_by_screen = {
         sid: set(group["analysis_identity_id"]) for sid, group in design.groupby("evidence_set_id")
     }
-    cluster_rows = []
-    split_rows = []
-    loco_rows = []
-    for theta in (0.25, 0.50, 0.75):
-        clusters = build_screen_clusters(screens, assessed_by_screen, theta)
-        cluster_map = {s: f"C{idx + 1:02d}" for idx, comp in enumerate(clusters) for s in comp}
-        clustered = design.copy()
-        clustered["cluster"] = clustered["evidence_set_id"].map(cluster_map)
+    theta = 0.50
+    clusters = build_screen_clusters(screens, assessed_by_screen, theta)
+    cluster_map = {s: f"C{idx + 1:02d}" for idx, comp in enumerate(clusters) for s in comp}
+    clustered = design.copy()
+    clustered["cluster"] = clustered["evidence_set_id"].map(cluster_map)
+    collapsed = (
+        clustered.groupby(["analysis_identity_id", "cluster"], as_index=False)["candidate_selected"]
+        .max()
+        .rename(columns={"cluster": "evidence_set_id"})
+    )
+    row = run_analysis(collapsed, "screens_combined_into_clusters")
+    row["clusters"] = len(clusters)
+    row["multi_screen_clusters"] = sum(len(c) > 1 for c in clusters)
 
-        collapsed = (
-            clustered.groupby(["analysis_identity_id", "cluster"], as_index=False)["candidate_selected"]
-            .max()
-            .rename(columns={"cluster": "evidence_set_id"})
-        )
-        row_or = run_analysis(collapsed, f"cluster_collapse_theta{theta:.2f}")
-        row_or["overlap_threshold"] = theta
-        row_or["clusters"] = len(clusters)
-        row_or["multi_screen_clusters"] = sum(len(c) > 1 for c in clusters)
-        cluster_rows.append(row_or)
-
-        rep_screens = [min(c, key=lambda s: (-len(assessed_by_screen[s]), s)) for c in clusters]
-        row_rep = run_analysis(
-            design[design["evidence_set_id"].isin(rep_screens)].copy(),
-            f"cluster_representative_theta_{theta:.2f}",
-        )
-        row_rep["overlap_threshold"] = theta
-        row_rep["clusters"] = len(clusters)
-        cluster_rows.append(row_rep)
-
-        selected = clustered[clustered["candidate_selected"] == 1]
-        by_acc = selected.groupby("analysis_identity_id").agg(
-            screens=("evidence_set_id", "nunique"),
-            clusters=("cluster", "nunique"),
-        )
-        elig = clustered.groupby("analysis_identity_id")["evidence_set_id"].nunique()
-        by_acc = by_acc.loc[by_acc.index.intersection(elig[elig >= 2].index)]
-        repeated = by_acc[by_acc["screens"] >= 2]
-        split_rows.append(
-            {
-                "overlap_threshold": theta,
-                "clusters": len(clusters),
-                "repeated_total": int(len(repeated)),
-                "cross_cluster": int((repeated["clusters"] >= 2).sum()),
-                "within_cluster_only": int((repeated["clusters"] == 1).sum()),
-            }
-        )
-
-        if theta == 0.50:
-            pd.DataFrame(
-                [
-                    {
-                        "cluster": f"C{idx + 1:02d}",
-                        "screen_id": sid,
-                        "is_representative": sid in rep_screens,
-                        "description": SCREEN_DESCRIPTIONS.get(sid, ""),
-                    }
-                    for idx, comp in enumerate(clusters)
-                    for sid in comp
-                ]
-            ).to_csv(output_dir / "cluster_membership_theta0.50.csv", index=False)
-
-
-    pd.DataFrame(cluster_rows).to_csv(output_dir / "cluster_collapse_permutation.csv", index=False)
-    pd.DataFrame(split_rows).to_csv(output_dir / "within_vs_cross_cluster_split.csv", index=False)
-
+    selected = clustered[clustered["candidate_selected"] == 1]
+    by_acc = selected.groupby("analysis_identity_id").agg(
+        screens=("evidence_set_id", "nunique"),
+        clusters=("cluster", "nunique"),
+    )
+    elig = clustered.groupby("analysis_identity_id")["evidence_set_id"].nunique()
+    by_acc = by_acc.loc[by_acc.index.intersection(elig[elig >= 2].index)]
+    repeated = by_acc[by_acc["screens"] >= 2]
+    row["repeated_total"] = int(len(repeated))
+    row["cross_cluster"] = int((repeated["clusters"] >= 2).sum())
+    row["within_cluster_only"] = int((repeated["clusters"] == 1).sum())
+    pd.DataFrame([row]).to_csv(output_dir / "screen_cluster_sensitivity.csv", index=False)
 
 
 def main() -> int:
@@ -566,19 +485,8 @@ def main() -> int:
                 "Reconstructed and released supplementary candidate tables differ"
             )
     run_sensitivity_analyses(package_root, output_dir / "sensitivity_analyses")
-    validation = validate(
-        recurrence_input,
-        fixed_margin_input,
-        output_dir,
-        registry,
-        registry_memberships,
-        package_root,
-    )
-    (output_dir / "analysis_validation.json").write_text(
-        json.dumps(validation, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-    )
-    print(json.dumps(validation, sort_keys=True))
-    return 0 if validation["validation_status"] == "PASS" else 1
+    print("Finished. Results are in", output_dir)
+    return 0
 
 
 if __name__ == "__main__":

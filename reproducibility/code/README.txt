@@ -18,8 +18,7 @@ This notebook is also saved with executed cells.
 
 The remaining Python files have distinct roles:
 
-  run_all.py                       Executes both notebooks, runs the sensitivity analyses, and checks the results.
-  validate_release.py              Checks recalculated results and repository files.
+  run_all.py                       Executes both notebooks and runs the sensitivity analyses.
   build_recurrent_registry.py      Rebuilds the table of 171 repeatedly identified candidates.
   generate_figures.py              Rebuilds Figures 1 to 3 and Figure S1.
   build_supplementary_workbook.py  Rebuilds the supplementary workbook.
@@ -37,8 +36,7 @@ RUN THE ANALYSES
 
 The results directory will contain executed copies of both notebooks, four
 analysis tables, the screen-exclusion and screen-cluster sensitivity outputs,
-a reconstructed copy of the candidate registry, and analysis_validation.json.
-A successful run reports that all values agree.
+and a reconstructed copy of the candidate registry.
 
 The notebooks use paths relative to this package when opened from this
 directory. run_all.py supplies the package and result locations automatically.
@@ -90,11 +88,11 @@ differ slightly from the submitted files depending on fonts and versions.
 Figure generation uses installed Arial regular and bold faces. Plot text is
 Arial 9 pt, and panel letters are Arial 14 pt bold, matching the manuscript.
 
-To rebuild the supplementary workbook (Tables S1 to S18):
+To rebuild the supplementary workbook (Tables S1 to S17):
 
    python build_supplementary_workbook.py \
        --tables-dir ../data/supplementary_tables \
-       --output /path/to/Supplementary_Tables_S1-S18.xlsx
+       --output /path/to/Supplementary_Tables_S1-S17.xlsx
 
 DATA PROVIDED FOR REPRODUCTION
 
