@@ -362,7 +362,7 @@ def run_sensitivity_analyses(repo_root: Path, output_dir: Path) -> None:
 
     exclusion_rows = []
     excluded = [s for s in screens if exclude_follow_up(s)]
-    row = run_analysis(design[~design["evidence_set_id"].isin(excluded)].copy(), "excluding_outcome_selected_screens_broad")
+    row = run_analysis(design[~design["evidence_set_id"].isin(excluded)].copy(), "excluding_outcome_selected_screens")
     row["n_excluded"] = len(excluded)
     row["excluded_screens"] = " ; ".join(excluded)
     exclusion_rows.append(row)
