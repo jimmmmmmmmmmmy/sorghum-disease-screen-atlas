@@ -152,6 +152,55 @@ def scalar(value: str, header: str) -> object:
         return value
 
 
+DISPLAY_FORMAT_SHEETS = {
+    "S9 Candidate criteria",
+    "S10 Repeated findings",
+    "S11 Study questions",
+    "S12 Thresholds",
+    "S12a Disease overlap",
+    "S13 Reported results",
+}
+
+
+def display_format(sheet: str, header: str, unit: object, label: object) -> str | None:
+    """Excel display format for computed floats; stored values are unchanged."""
+    if sheet not in DISPLAY_FORMAT_SHEETS:
+        return None
+    if header == "Puerto Rico disease-score cutoff":
+        return None
+    if header == "Reported text":
+        return None
+    text = header.lower()
+    if header in {"Numeric result", "Reported text"}:
+        text = f"{label or ''} {unit or ''}".lower()
+    if "empirical p" in text or "empirical probability" in text:
+        return "0.0000"
+    if "proportion" in text or "probability" in text or "limit" in text:
+        return "0.000"
+    if "expected" in text or "minus" in text or "difference" in text:
+        return "0.00"
+    return None
+
+
+def apply_display_formats(worksheet, header: list[str]) -> None:
+    if worksheet.title not in DISPLAY_FORMAT_SHEETS:
+        return
+    unit_col = header.index("Unit") + 1 if "Unit" in header else None
+    for row in worksheet.iter_rows(min_row=2):
+        label = row[0].value
+        unit = worksheet.cell(row[0].row, unit_col).value if unit_col else None
+        for cell in row:
+            value = cell.value
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                continue
+            fmt = display_format(worksheet.title, header[cell.column - 1], unit, label)
+            if not fmt:
+                continue
+            if isinstance(value, int) or float(value).is_integer():
+                cell.number_format = "0"
+            else:
+                cell.number_format = fmt
+
 def style_sheet(worksheet, row_count: int, column_count: int) -> None:
     worksheet.sheet_view.showGridLines = False
     worksheet.freeze_panes = "A2"
@@ -242,6 +291,7 @@ def build(tables_dir: Path, output: Path) -> dict[str, object]:
                 [scalar(value, header[index]) for index, value in enumerate(row)]
             )
         style_sheet(worksheet, len(text_rows), len(header))
+        apply_display_formats(worksheet, header)
         file_hash = sha256(source)
         readme.append(
             [spec.sheet, spec.title, f"supplementary_tables/{spec.filename}", len(text_rows), file_hash, spec.purpose, spec.note]
