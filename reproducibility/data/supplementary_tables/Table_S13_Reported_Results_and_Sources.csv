@@ -40,20 +40,11 @@ Number of permutations,10000.0,10000,permutations,Table S10,Number of permutatio
 Random seed,20260714.0,20260714,seed,Table S10,Random-number seed specified for the primary analysis
 Two-sided empirical probability for repeated identification,0.0001999800019998,0.0002,probability,Table S10,Two-sided empirical probability with the plus-one correction
 Within-study Pareto comparisons,38.0,38,experiments or assays,Table S8,Number of Pareto analyses
-Observations on Pareto fronts,1350.0,1350,observations,Table S8,Number of observations on Pareto fronts across all analyses
 Pareto comparisons used in candidate interpretation,26.0,26,experiments or assays,Table S8,Pareto analyses used for candidate interpretation
-Accessions or lines on Pareto fronts used to interpret candidates,439.0,439,observations,Table S8,Accessions or lines on Pareto fronts used to interpret candidates
 Pareto comparisons reported descriptively,12.0,12,experiments or assays,Table S8,Pareto analyses used for descriptive summaries
-Accessions or lines on Pareto fronts in descriptive response comparisons,911.0,911,accessions or lines,Table S8,Sum of accessions or lines on the descriptive Pareto fronts
-Accessions or lines assessed in the Ethiopia grain-mold response comparison,328.0,328,observations,Table S8,Accessions assessed in the Ethiopian grain-mold Pareto analysis
 Accessions or lines on the Ethiopia grain-mold Pareto front,6.0,6,accessions or lines,Table S8,Accessions on the Ethiopian grain-mold Pareto front
 Accessions or lines assessed in the Puerto Rico response comparison,108.0,108,observations,Table S8,Accessions assessed in the Puerto Rico Pareto analysis
 Accessions or lines on the Puerto Rico Pareto front,2.0,2,accessions or lines,Table S8,Accessions on the Puerto Rico Pareto front
-Disease-response observations recorded from the included studies,48124.0,48124,observations,Table S7,Sum of reported disease-response observations
-Observations included in quantitative summaries,47637.0,47637,observations,Table S7,Sum of observations used in quantitative summaries
-Descriptive observations and model statistics,487.0,487,observations,Table S7,"Sum of control measurements, other descriptive observations, severity ranges, contrast P values, and model statistics"
-Categorical disease-response observations,44100.0,44100,observations,Table S7,Count of categorical disease-response observations in the included studies
-Numerical disease-response observations,39106.0,39106,observations,Table S7,Count of numerical disease-response observations in the included studies
 Strongest-response-combination analysis: candidates,106.0,106,accessions or lines,Table S10,Candidates in the strongest-response-combination sensitivity analysis
 Strongest-response-combination analysis: candidates identified repeatedly,4.0,4,accessions or lines,Table S10,Candidates identified repeatedly in the strongest-response-combination sensitivity analysis
 Strongest-response-combination analysis: two-sided empirical probability,1.0,1.0,probability,Table S10,Observed proportion equal to the permutation median

@@ -100,6 +100,14 @@ def scalar(value: str, header: str) -> object:
     stripped = value.strip()
     if stripped == "":
         return None
+    # URL schemes are lowercase (RFC 3986); undo any sentence-case capitalization.
+    value = re.sub(
+        r"(?<![A-Za-z])https?://",
+        lambda m: m.group(0).lower(),
+        value,
+        flags=re.IGNORECASE,
+    )
+    stripped = value.strip()
     numeric_header = (
         header.endswith("(n)")
         or header
@@ -169,11 +177,20 @@ def display_format(sheet: str, header: str, unit: object, label: object) -> str 
     if header == "Puerto Rico disease-score cutoff":
         return None
     if header == "Reported text":
-        return None
+        # Keep the trailing zeros printed in the manuscript (0.540, 111.30, 1.0).
+        return {
+            "Lower-tail probability for multidisease overlap": "0.000",
+            "Exact expected mean with shared entries assigned to the earliest published study": "0.00",
+            "Strongest-response-combination analysis: two-sided empirical probability": "0.0",
+        }.get(str(label))
     text = header.lower()
     if header in {"Numeric result", "Reported text"}:
         text = f"{label or ''} {unit or ''}".lower()
     if "empirical p" in text or "empirical probability" in text:
+        if sheet == "S13 Reported results" and label == "Two-sided empirical probability across clusters":
+            return "0.000"  # manuscript reports P = 0.013
+        if sheet == "S13 Reported results" and label == "Strongest-response-combination analysis: two-sided empirical probability":
+            return "0.0"  # manuscript reports P = 1.0
         return "0.0000"
     if "proportion" in text or "probability" in text or "limit" in text:
         return "0.000"
@@ -197,7 +214,7 @@ def apply_display_formats(worksheet, header: list[str]) -> None:
             if not fmt:
                 continue
             if isinstance(value, int) or float(value).is_integer():
-                cell.number_format = "0"
+                cell.number_format = fmt if fmt == "0.0" else "0"
             else:
                 cell.number_format = fmt
 
